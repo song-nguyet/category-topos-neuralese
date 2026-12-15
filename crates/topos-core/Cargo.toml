@@ -1,0 +1,9 @@
+[package]
+name = "topos-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Zero-dependency Grothendieck Intuitionistic Heyting Topos, Lawvere-Tierney Sheafification, and Simplicial Kan Infinity-Groupoid Homotopy Engine for Post-Language AI"
+
+[dependencies]

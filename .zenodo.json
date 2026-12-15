@@ -1,0 +1,23 @@
+{
+  "title": "Category-Topos-Neuralese v1.0.0: Grothendieck Intuitionistic Heyting Topos Semantics & Simplicial Kan Infinity-Groupoids for Post-Language AI",
+  "upload_type": "software",
+  "license": "MIT",
+  "version": "1.0.0",
+  "publication_date": "2026-12-15",
+  "creators": [
+    {
+      "name": "Song Nguyệt",
+      "affiliation": "Independent Post-Language AI Research"
+    }
+  ],
+  "keywords": [
+    "category-theory",
+    "grothendieck-topos",
+    "heyting-algebra",
+    "kan-complex",
+    "infinity-groupoid",
+    "neuralese",
+    "post-language-ai",
+    "rust-wasm"
+  ]
+}

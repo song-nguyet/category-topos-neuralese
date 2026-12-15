@@ -1,0 +1,26 @@
+{
+  "flagship": "CATEGORY-TOPOS-NEURALESE v1.0.0 (10th Decalogy Flagship)",
+  "runtime_ms": 0.357,
+  "all_theorems_certified": true,
+  "grothendieck_heyting_topos": {
+    "num_worlds": 5,
+    "subobject_classifier_omega_size": 9,
+    "heyting_adjunction_triples_checked": 729,
+    "heyting_adjunction_violations": 0,
+    "classical_boolean_em_failure_witnesses": 7,
+    "glivenko_double_negation_violations": 0,
+    "lawvere_tierney_j_violations": 0,
+    "sheafified_boolean_core_size": 4,
+    "sheafified_em_violations": 0
+  },
+  "simplicial_kan_groupoid_and_monoidal": {
+    "latent_dim": 32,
+    "inner_horn_2_1_filler_defect": 3.726e-16,
+    "inner_horn_3_1_associator_defect": 8.381e-16,
+    "rogue_pi2_sphere_obstruction_norm": 5.898098,
+    "post_kan_projection_pi2_defect": 0.000e0,
+    "adjunction_triangle_1_error": 0.000e0,
+    "adjunction_triangle_2_error": 0.000e0,
+    "monoidal_interchange_max_error": 2.402e-15
+  }
+}
