@@ -1,5 +1,7 @@
 # `category-topos-neuralese` (`v1.0.0`) — Flagship X of the Post-Language AI Decalogy
 
+> **📋 Evidence status (Baseline 2026):** claim IDs, seeds, artifacts and limits live in the [claims ledger](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/CLAIMS.md); rerun instructions in [REPRO.md](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/REPRO.md). **External independent reproductions: 0** (2026-12-16). This repository is a **formal-model studio** (layer X) on synthetic systems — not empirical neuralese evidence.
+
 🌐 **Live 3D Simplicial Kan $\infty$-Groupoid & Grothendieck Topos Studio (LLVM `wasm32` SIMD128):** **[https://song-nguyet.github.io/category-topos-neuralese/](https://song-nguyet.github.io/category-topos-neuralese/)**
 
 📄 **Compiled LaTeX Paper PDF:** **[`Category_Topos_Neuralese_Paper_v1.0.pdf`](https://github.com/song-nguyet/category-topos-neuralese/releases/download/v1.0.0/Category_Topos_Neuralese_Paper_v1.0.pdf)**
