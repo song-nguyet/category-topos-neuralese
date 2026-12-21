@@ -57,6 +57,7 @@ jobs:
           name: Category_Topos_Neuralese_Paper_v1.0
           path: Category_Topos_Neuralese_Paper_v1.0.pdf
       - name: Attach PDF & WASM to Release
+        if: github.event_name != 'push'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
