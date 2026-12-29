@@ -38,10 +38,12 @@ jobs:
         if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
         shell: bash
         run: |
           cp "target/${{ matrix.target }}/release/${{ matrix.bin }}" "${{ matrix.asset }}"
-          gh release upload "${{ github.event.release.tag_name }}" "${{ matrix.asset }}" --clobber
+          : "${RELEASE_TAG:?Release event is missing its tag}"
+          gh release upload "$RELEASE_TAG" "${{ matrix.asset }}" --clobber
 
   compile-paper-pdf:
     runs-on: ubuntu-latest
@@ -57,12 +59,10 @@ jobs:
           name: Category_Topos_Neuralese_Paper_v1.0
           path: Category_Topos_Neuralese_Paper_v1.0.pdf
       - name: Attach PDF & WASM to Release
-        if: github.event_name != 'push'
+        if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
-          TAG="${{ github.event.release.tag_name }}"
-          if [ -z "$TAG" ]; then TAG="v1.0.0"; fi
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" Category_Topos_Neuralese_Paper_v1.0.pdf docs/topos_kernels.wasm --clobber
-          fi
+          : "${RELEASE_TAG:?Release event is missing its tag}"
+          gh release upload "$RELEASE_TAG" Category_Topos_Neuralese_Paper_v1.0.pdf docs/topos_kernels.wasm --clobber

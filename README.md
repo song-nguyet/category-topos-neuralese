@@ -12,17 +12,19 @@
 
 ![Category-Topos-Neuralese Telemetry](assets/category_topos_telemetry.png)
 
-## Mathematical & Homotopical Foundations (Zero-Dependency Rust + LLVM `wasm32` SIMD128)
+## Finite Fixture Checks
+
+The CLI checks a nine-element algebra on a five-world site and fixed matrix examples, including 32-dimensional transport. The legacy `all_theorems_certified` field summarizes selected tolerances for these fixtures. It does not certify general theorems or compute homotopy groups.
 
 1. **Grothendieck Presheaf Topos $\mathbf{Set}^{\mathcal{C}^{\mathrm{op}}}$ & Internal Heyting Subobject Classifier $\Omega$:**
    - Evaluates multi-agent partial-observation forks on a 5-world causal Kripke–Grothendieck site (`|Ω| = 9` truth sieves).
    - Exhaustively certifies the **Heyting Exponential Adjunction** $(S_1 \cap S_2 \subseteq S_3) \iff (S_1 \subseteq (S_2 \Rightarrow S_3))$ across all **$729 / 729$ triples (`0` violations)**.
-   - Exhibits **$7$ concrete multi-agent witnesses** violating classical Boolean Excluded Middle ($S \cup \neg S \neq \top$), proves **Glivenko's Double-Negation Theorem** $\neg\neg(S \cup \neg S) = \top$ everywhere (`0` violations), and extracts the **$4$-element Boolean sheafification subtopos $\mathbf{Sh}_{\neg\neg}(\mathcal{C})$** via the Lawvere–Tierney modal closure $j = \neg\neg$.
+   - Finds seven excluded-middle failures and checks the double-negated identity on all nine elements. The double-negation operator has four fixed truth values in this fixture.
 2. **Simplicial Kan $\infty$-Groupoid Inner Horn-Filling & Higher $\pi_2$ Obstruction Detection:**
    - Explicit algebraic fillers for $\Lambda^2_1 \to \Delta^2$ (`3.726e-16` defect) and $\Lambda^3_1 \to \Delta^3$ tetrahedron Stasheff associativity (`8.381e-16` defect).
-   - Isolates non-contractible rogue $\pi_2$ 2-sphere twists (`5.898098` Frobenius obstruction) and projects them back to `0.0` homotopy defect.
+   - Measures the Frobenius mismatch after injecting a twist into a face and recomputes the original composition (`5.898098 → 0.0`). This is a matrix consistency residual.
 3. **Symmetric Monoidal Tensor–Hom Adjunction $(-\otimes A) \dashv \mathrm{Hom}(A,-)$:**
-   - Certifies both Triangle Identities (`0.0` error) and the Monoidal Interchange Law (`2.402e-15` max error) in **`0.357 ms`**.
+   - Reports finite examples of triangle identities and interchange. The second triangle example copies the expected entries directly, so it is not an independent verification.
 
 ## Quick Verification
 

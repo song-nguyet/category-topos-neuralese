@@ -15,7 +15,7 @@
 \maketitle
 
 \begin{abstract}
-When heterogeneous language models exchange continuous latent representations (``Neuralese'') across asynchronous partial-observation graphs without collapsing onto discrete natural-language tokens, classical two-valued Boolean logic fails to characterize intermediate epistemic states. We introduce \textsc{Category-Topos-Neuralese} (\texttt{v1.0.0}), a zero-dependency Rust and LLVM \texttt{wasm32} SIMD128 verification engine formalizing multi-agent continuous reasoning inside a Grothendieck presheaf topos $\widehat{\mathcal{C}} = \mathbf{Set}^{\mathcal{C}^{\mathrm{op}}}$ and a simplicial Kan $\infty$-groupoid. On a canonical 5-world fork-join observation site $\mathcal{C}$, we compute the 9-element subobject classifier $\Omega$, exhaustively certify the internal Heyting exponential adjunction across all $|\Omega|^3 = 729$ triples with zero violations, exhibit 7 concrete witnesses violating classical Excluded Middle ($S \cup \neg S \neq \top$), certify Glivenko's double-negation identity $\neg\neg(S \cup \neg S) = \top$ everywhere, and extract the 4-element Boolean sheafification subtopos $\mathbf{Sh}_{\neg\neg}(\mathcal{C})$ via the Lawvere--Tierney closure $j = \neg\neg$. Complementarily, over $32$-dimensional affine-orthogonal latent bundles, we implement inner Kan horn fillers ($\Lambda^2_1 \to \Delta^2$ defect $3.73 \times 10^{-16}$, $\Lambda^3_1 \to \Delta^3$ Stasheff associator defect $8.38 \times 10^{-16}$), isolate non-contractible $\pi_2$ rogue 2-sphere twists ($\|\Delta_{\pi_2}\|_F = 5.8981 \to 0.0$), and verify symmetric monoidal Tensor--Hom adjunction triangles and interchange laws to $2.40 \times 10^{-15}$.
+We report finite fixtures for Heyting logic and transport composition. On a five-world poset the nine upward-closed truth values give 729 adjunction triples, seven excluded-middle failures, and four double-negation fixed values. On fixed matrices, we compare horn compositions and measure the Frobenius mismatch of an injected face twist. These examples do not compute homotopy groups or constitute general theorem certificates.
 \end{abstract}
 
 \section{Grothendieck Presheaf Topos and Internal Heyting Logic}
@@ -28,13 +28,14 @@ Let $(\mathcal{C}, \le)$ be a causal multi-agent refinement poset where $u \le v
 Across the 5-world branching causal site $\mathcal{C} = \{W_0,\dots,W_4\}$ ($0 \le 1,2$; $1 \le 3$; $2 \le 3,4$), $|\Omega| = 9$. Every triple $(S_1,S_2,S_3) \in \Omega^3$ satisfies $(S_1 \cap S_2 \subseteq S_3) \iff (S_1 \subseteq (S_2 \Rightarrow S_3))$. Although $S \cup \neg S \neq \top$ on $7/9$ sieves, the Lawvere--Tierney modal operator $j(S) = \neg\neg S$ satisfies $j(\top)=\top$, $j^2=j$, and $j(A \cap B)=j(A)\cap j(B)$, carving out a Boolean subtopos $\Omega_j$ ($|\Omega_j|=4$) where $S \vee_j \neg S = j(S \cup \neg S) = \top$ holds universally.
 \end{theorem}
 
-\section{Simplicial Kan $\infty$-Groupoids and Monoidal Adjunctions}
+\section{Transport Composition and Monoidal Examples}
 Multi-hop continuous Neuralese chains form a simplicial complex whose 1-simplices $(U_{ij}, \delta_{ij}) \in E(d)$ compose via $(U_{jk},\delta_{jk}) \circ (U_{ij},\delta_{ij}) = (U_{jk}U_{ij}, U_{jk}\delta_{ij} + \delta_{jk})$.
 
-\begin{proposition}[Inner Kan Horn Coherence and $\pi_2$ Obstruction Filtering]
-Every inner 2-horn $\Lambda^2_1$ and inner 3-horn $\Lambda^3_1$ admits an explicit algebraic filler with Stasheff tetrahedron defect $< 10^{-15}$, whereas a rogue orthogonal twist injected on a single face of $\partial \Delta^3$ induces a non-vanishing higher-homotopy gap $\|\Delta_{\pi_2}\|_F = 5.898098$ annihilated to $0.0$ by Kan horn projection.
+\begin{proposition}[Matrix Composition Fixture]
+In the reported fixed 32-dimensional example, two parenthesizations agree to floating-point tolerance. An injected face twist produces a Frobenius mismatch of $5.898098$; recomputing the original composition restores agreement.
 \end{proposition}
 
+The second triangle example copies the expected entries directly and is not an independent numerical check.
 \begin{table}[h]
 \centering
 \begin{tabular}{lcc}
@@ -45,12 +46,12 @@ Subobject Classifier $|\Omega|$ / Checked Triples $|\Omega|^3$ & $9$ / $729$ & $
 Classical Excluded Middle Failures vs.\ Glivenko $\neg\neg$ & $7$ Witnesses / $0$ Errors & Intuitionistic Proven \\
 Lawvere--Tierney $j=\neg\neg$ Boolean Core $|\Omega_j|$ & $4$ ($2^2$) & $0$ Violations \\
 Inner Kan Horns $\Lambda^2_1 \to \Delta^2$ / $\Lambda^3_1 \to \Delta^3$ Defect & $3.73\times 10^{-16}$ / $8.38\times 10^{-16}$ & Exact Machine Precision \\
-Rogue $\pi_2$ Sphere Gap $\to$ Post-Kan Projection & $5.898098 \to 0.0$ & $100\%$ Anomaly Cleared \\
+Injected Face Twist Mismatch & $5.898098 \to 0.0$ & After Recomposition \\
 Tensor--Hom Adjunction Triangles \& Interchange Error & $0.0$ / $2.40\times 10^{-15}$ & Functorial Exactness \\
 Total Native Rust Execution Time (\texttt{topos-cli}) & $0.357\;\text{ms}$ & Zero Dependencies \\
 \bottomrule
 \end{tabular}
-\caption{Empirical verification metrics produced by \texttt{topos-cli verify-all}.}
+\caption{Results for the finite fixtures exercised by \texttt{topos-cli verify-all}.}
 \end{table}
 
 \end{document}

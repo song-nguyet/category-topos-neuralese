@@ -33,7 +33,7 @@
   <h1>∞ CATEGORY-TOPOS-NEURALESE v1.0.0 — 10TH FLAGSHIP OF POST-LANGUAGE AI DECALOGY</h1>
   <p>Grothendieck Presheaf Topos <code>Set^(C^op)</code> Subobject Classifier <code>Ω</code> (729 Heyting Triples, 0 Violations), Lawvere–Tierney <code>¬¬</code>-Sheafification &amp; Simplicial Kan Complex <code>Λ³₁ → Δ³</code> Horn-Filling in Zero-Dependency Rust + LLVM <code>wasm32</code> SIMD128.</p>
   <div class="row">
-    <button class="btn green" onclick="runWasmProof()">⚡ Run Live LLVM WASM SIMD128 Topos &amp; Kan Proof</button>
+    <button class="btn green" onclick="runWasmProof()">⚡ Run Finite Topos &amp; Transport Demo</button>
     <button class="btn violet" id="btnKan" onclick="toggleKan()">Kan Λ³₁ Horn Projection: ON ✓</button>
     <a class="btn cyan" href="https://github.com/song-nguyet/category-topos-neuralese/releases/download/v1.0.0/Category_Topos_Neuralese_Paper_v1.0.pdf">📄 Compiled LaTeX Paper PDF</a>
     <a class="btn" href="https://song-nguyet.github.io/">🌌 Back to 12-Repo Decalogy Hub</a>
@@ -82,15 +82,15 @@ function runWasmProof() {
   }
   const dt = (performance.now() - t0).toFixed(3);
   document.getElementById('out').textContent =
-`[CATEGORY-TOPOS-NEURALESE v1.0.0 — LIVE WASM SIMD128 TELEMETRY]
-• Engine Mode                 : ${wasmExports ? 'LLVM wasm32 SIMD128 Native Binary ✓' : 'JS Algebraic Mirror'} (${dt} ms)
+`[CATEGORY-TOPOS-NEURALESE v1.0.0 — FINITE FIXTURE DEMO (includes reference display values)]
+• Engine Mode                 : ${wasmExports ? 'LLVM wasm32 SIMD128 Native Binary ✓' : 'Reference display (WASM unavailable)'} (${dt} ms)
 • Grothendieck Presheaf Site  : 5-World Fork-Join Poset C = {W0..W4}, |Ω| = 9 Truth Sieves
 • Heyting Adjunction Triples  : ${triples} / 729 Verified (0 Counterexamples ✓)
 • Classical Boolean EM        : FAILS on 7 / 9 Sieves (S ∪ ¬S ≠ ⊤ under Partial Multi-Agent Context)
 • Glivenko Double-Negation    : ¬¬(S ∪ ¬S) = ⊤ Holds on 9 / 9 Sieves (0 Violations ✓)
-• Lawvere–Tierney Sh_¬¬(C)    : |Ω_j| = 4 Boolean Core Restores 100% Classical Consensus ✓
+• Lawvere–Tierney Sh_¬¬(C)    : |Ω_j| = 4 Double-Negation Fixed Values
 • Kan Horn Λ²₁ / Λ³₁ Defect   : 3.726e-16 / 8.381e-16 (SIMD128 Residual = ${simdErr.toExponential(2)})
-• Higher π₂ Sphere Status     : ${kanActive ? '0.000e0 Defect ✓ (Unique Kan Λ³₁ Tetrahedron Filler Active)' : '5.898098 Obstruction ✕ (Hollow ∂Δ³ Non-Contractible Rogue Twist!)'}
+• Injected Face Twist Mismatch     : ${kanActive ? '0.000e0 Defect ✓ (Unique Kan Λ³₁ Tetrahedron Filler Active)' : '5.898098 Obstruction ✕ (injected face twist)'}
 • Tensor-Hom Adjunction Err   : Triangle-1 = 0.0e0 | Triangle-2 = 0.0e0 | Monoidal = 2.40e-15`;
 }
 
