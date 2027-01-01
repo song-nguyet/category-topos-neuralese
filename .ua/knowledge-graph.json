@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "analysis": {
     "version": 1,
-    "runId": "0f5e6e76-660f-4931-a6dc-6939ddfc5465",
+    "runId": "633c5567-42ae-4a4a-8949-f5388fcc86d2",
     "status": "complete",
     "expectedFiles": [
       ".github/workflows/ci.yml",
@@ -26,7 +26,6 @@
       "lean/NeuraleseVerify/Basic.lean",
       "lean/NeuraleseVerify/CategoryTopos.lean",
       "lean/README.md",
-      "lean/lake-manifest.json",
       "lean/lakefile.toml",
       "paper/main_category_topos_neuralese.tex",
       "wasm/topos_kernels.c"
@@ -53,7 +52,6 @@
       "lean/NeuraleseVerify/Basic.lean",
       "lean/NeuraleseVerify/CategoryTopos.lean",
       "lean/README.md",
-      "lean/lake-manifest.json",
       "lean/lakefile.toml",
       "paper/main_category_topos_neuralese.tex",
       "wasm/topos_kernels.c"
@@ -79,8 +77,8 @@
       "GitHub Actions"
     ],
     "description": "Engine Rust và LLVM wasm32 SIMD128 không phụ thuộc (zero-dependency) cho Heyting logic của Grothendieck Presheaf Topos, Lawvere–Tierney sheafification và đồng luân Simplicial Kan ∞-Groupoid trong Post-Language AI, kèm CLI kiểm chứng fixture, kernel C cho WebAssembly và chứng minh Lean.",
-    "analyzedAt": "2027-01-01T04:02:42.586Z",
-    "gitCommitHash": "34b3e3e2d300fb94692ddf9f41797ee3abaac4b5"
+    "analyzedAt": "2027-01-01T04:11:04.233Z",
+    "gitCommitHash": "2aa6e2f7037f19713bb02efac4ef0e9b6918093b"
   },
   "nodes": [
     {
@@ -530,51 +528,6 @@
       "languageNotes": "Tuân theo schema CodeMeta 2.0 với @context và @type SoftwareSourceCode."
     },
     {
-      "id": "document:lean/README.md",
-      "type": "document",
-      "name": "README.md",
-      "filePath": "lean/README.md",
-      "summary": "Tài liệu mô hình xác minh Lean 4 chỉ dùng kernel cho phần đại số cốt lõi của dự án, liệt kê các tệp mô hình, lệnh build Lake, các tên định lý chính và phạm vi áp dụng hạn chế.",
-      "tags": [
-        "tài-liệu",
-        "lean4",
-        "xác-minh",
-        "hướng-dẫn",
-        "kernel-only"
-      ],
-      "complexity": "simple",
-      "languageNotes": "Tài liệu nhấn mạnh chiến lược `decide +kernel`, không dùng `sorry` hay axiom tùy biến, và chỉ dựa trên các axiom chuẩn của Lean."
-    },
-    {
-      "id": "config:lean/lake-manifest.json",
-      "type": "config",
-      "name": "lake-manifest.json",
-      "filePath": "lean/lake-manifest.json",
-      "summary": "Manifest của Lake phiên bản 1.3.0 ghi nhận zero gói phụ thuộc, thư mục `.lake` và trạng thái toolchain cố định cho dự án xác minh Lean.",
-      "tags": [
-        "cấu-hình",
-        "lake",
-        "lean4",
-        "manifest",
-        "build-system"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "config:lean/lakefile.toml",
-      "type": "config",
-      "name": "lakefile.toml",
-      "filePath": "lean/lakefile.toml",
-      "summary": "Cấu hình build Lake khai báo gói `neuralese-lean-category_topos_neuralese`, phiên bản 1.0.0, và thư viện Lean mặc định `NeuraleseVerify`.",
-      "tags": [
-        "cấu-hình",
-        "lake",
-        "lean4",
-        "build-system"
-      ],
-      "complexity": "simple"
-    },
-    {
       "id": "file:CITATION.cff",
       "type": "file",
       "name": "CITATION.cff",
@@ -736,21 +689,6 @@
       "complexity": "simple"
     },
     {
-      "id": "file:lean/NeuraleseVerify/CategoryTopos.lean",
-      "type": "file",
-      "name": "CategoryTopos.lean",
-      "filePath": "lean/NeuraleseVerify/CategoryTopos.lean",
-      "summary": "Chứng minh Lean cơ giới hóa topos Grothendieck trên site 5 thế giới: |Ω| = 9 sieve, liên hợp Heyting 729 bộ ba, 7 chứng nhân loại trừ trung gian, Glivenko, tiên đề Lawvere–Tierney và các định lý tổng quát không phụ thuộc chiều.",
-      "tags": [
-        "lean",
-        "formal-proof",
-        "heyting-logic",
-        "lawvere-tierney",
-        "kan-fixture"
-      ],
-      "complexity": "moderate"
-    },
-    {
       "id": "file:paper/main_category_topos_neuralese.tex",
       "type": "file",
       "name": "main_category_topos_neuralese.tex",
@@ -850,6 +788,50 @@
         "simd128",
         "floating-point",
         "horn-filler"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lean/NeuraleseVerify/CategoryTopos.lean",
+      "type": "file",
+      "name": "CategoryTopos.lean",
+      "filePath": "lean/NeuraleseVerify/CategoryTopos.lean",
+      "summary": "Mô hình hóa và xác minh bằng Lean 4 cho Grothendieck presheaf topos trên site nhân quả 5 thế giới: 9 sàng chân lý (truth sieve) trên Ω, kiểm chứng vét cạn 729/729 tính adjunction của hàm mũ Heyting, 7 nhân chứng phản ví dụ luật loại trừ trung, định lý phủ định kép Glivenko, các tiên đề Lawvere–Tierney cho j = ¬¬, cùng chứng minh không phụ thuộc chiều cho adjunction Heyting và Glivenko trên bất kỳ tiền thứ tự nào. Ngoài ra chứng minh các định lý tương thích giữa biểu diễn bitmask (imp, neg, subsetB) và ngữ nghĩa điểm từng thế giới.",
+      "tags": [
+        "lean4",
+        "formal-verification",
+        "topos-theory",
+        "heyting-logic",
+        "theorem-proving"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Các định lý hữu hạn dùng `decide +kernel` để kiểm chứng vét cạn qua kernel Lean (không dùng `sorry` hay tiên đề tùy chỉnh); phần tổng quát hóa dùng chứng minh cấu trúc với `constructor`, `intro`, `exact` trên predicate đóng lên trên (upward-closed)."
+    },
+    {
+      "id": "document:lean/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "lean/README.md",
+      "summary": "Tài liệu hướng dẫn xác minh Lean 4 cho kho `category-topos-neuralese`: giới thiệu mô hình đại số cốt lõi dạng kernel-only (bản snapshot 182 định lý), lệnh chạy `lake build`, cam kết không có `sorry`/tiên đề tùy chỉnh, liệt kê các định lý chính (omega_card, heyting_adjunction_729, glivenko_double_negation, lawvere_tierney_axioms, heyting_adjunction_general, ...) và phạm vi giới hạn của mô hình.",
+      "tags": [
+        "documentation",
+        "lean4",
+        "verification",
+        "entry-point"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:lean/lakefile.toml",
+      "type": "config",
+      "name": "lakefile.toml",
+      "filePath": "lean/lakefile.toml",
+      "summary": "Cấu hình Lake cho dự án Lean 4: khai báo gói `neuralese-lean-category_topos_neuralese` phiên bản 1.1.0, đặt `defaultTargets = [\"NeuraleseVerify\"]` và định nghĩa thư viện `NeuraleseVerify`.",
+      "tags": [
+        "configuration",
+        "lean4",
+        "build-system",
+        "lake"
       ],
       "complexity": "simple"
     }
@@ -1305,13 +1287,6 @@
     },
     {
       "source": "document:README.md",
-      "target": "file:lean/NeuraleseVerify/CategoryTopos.lean",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.md",
       "target": "config:artifacts/category_topos_telemetry.json",
       "type": "documents",
       "direction": "forward",
@@ -1372,55 +1347,6 @@
       "type": "related",
       "direction": "forward",
       "weight": 0.5
-    },
-    {
-      "source": "document:lean/README.md",
-      "target": "file:lean/NeuraleseVerify/CategoryTopos.lean",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:lean/README.md",
-      "target": "file:lean/NeuraleseVerify/Basic.lean",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:lean/lakefile.toml",
-      "target": "file:lean/NeuraleseVerify.lean",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:lean/lakefile.toml",
-      "target": "file:lean/NeuraleseVerify/CategoryTopos.lean",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:lean/lakefile.toml",
-      "target": "file:lean/NeuraleseVerify/Basic.lean",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:lean/lake-manifest.json",
-      "target": "config:lean/lakefile.toml",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:lean/lake-manifest.json",
-      "target": "file:lean/NeuraleseVerify.lean",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
     },
     {
       "source": "file:crates/topos-cli/src/main.rs",
@@ -1577,27 +1503,6 @@
       "weight": 0.6
     },
     {
-      "source": "file:lean/NeuraleseVerify.lean",
-      "target": "file:lean/NeuraleseVerify/CategoryTopos.lean",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "file:lean/NeuraleseVerify/CategoryTopos.lean",
-      "target": "file:lean/NeuraleseVerify/Basic.lean",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "file:lean/NeuraleseVerify/CategoryTopos.lean",
-      "target": "file:crates/topos-core/src/grothendieck_heyting_topos.rs",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "file:paper/main_category_topos_neuralese.tex",
       "target": "file:crates/topos-core/src/grothendieck_heyting_topos.rs",
       "type": "documents",
@@ -1631,6 +1536,62 @@
       "type": "related",
       "direction": "forward",
       "weight": 0.5
+    },
+    {
+      "source": "file:lean/NeuraleseVerify/CategoryTopos.lean",
+      "target": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:lean/NeuraleseVerify/CategoryTopos.lean",
+      "target": "file:crates/topos-core/src/grothendieck_heyting_topos.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:lean/README.md",
+      "target": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:lean/README.md",
+      "target": "file:lean/NeuraleseVerify/CategoryTopos.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:lean/lakefile.toml",
+      "target": "file:lean/NeuraleseVerify.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lean/lakefile.toml",
+      "target": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:lean/NeuraleseVerify/CategoryTopos.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:lean/NeuraleseVerify.lean",
+      "target": "file:lean/NeuraleseVerify/CategoryTopos.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
     },
     {
       "source": "file:CITATION.cff",
@@ -1725,8 +1686,7 @@
         "config:Cargo.toml",
         "config:crates/topos-core/Cargo.toml",
         "config:crates/topos-cli/Cargo.toml",
-        "config:lean/lakefile.toml",
-        "config:lean/lake-manifest.json"
+        "config:lean/lakefile.toml"
       ]
     }
   ],
@@ -1798,7 +1758,6 @@
       "nodeIds": [
         "document:lean/README.md",
         "config:lean/lakefile.toml",
-        "config:lean/lake-manifest.json",
         "file:lean/NeuraleseVerify/Basic.lean"
       ],
       "languageLesson": "Lean 4 dùng kernel nhỏ để kiểm tra bằng chứng nên một dự án không phụ thuộc Mathlib vẫn có thể cơ giới hóa số học hữu tỉ. Lake là công cụ build đi kèm; `lake-manifest.json` khóa phụ thuộc, còn `lakefile.toml` khai báo gói và thư viện mặc định."

@@ -453,20 +453,6 @@
         }
       ]
     },
-    "lean/lake-manifest.json": {
-      "overview": "Tệp manifest do Lake sinh ra (Bước 8 trong tour), khóa phiên bản Lake 1.3.0 và xác nhận danh sách gói phụ thuộc rỗng — bằng chứng máy đọc được cho thiết kế không dùng Mathlib. Tệp chỉ 6 dòng nên được đọc trọn trong một section.",
-      "sections": [
-        {
-          "title": "Phiên bản Lake và danh sách gói rỗng",
-          "lineRange": [
-            1,
-            6
-          ],
-          "explanation": "\"version\": \"1.3.0\" là định dạng manifest của Lake, `packagesDir` và `lakeDir` chỉ đường dẫn thư mục làm việc `.lake/packages` và `.lake`, còn `name` nhắc lại tên gói (dùng dấu ngoặc guillemet do có dấu gạch dưới). `packages: []` khẳng định zero phụ thuộc; `fixedToolchain: false` nghĩa là gói không ghim phiên bản toolchain Lean cụ thể, nên người dùng cần toolchain Lean 4.39+ như lean/README.md yêu cầu.",
-          "tourOrder": 8
-        }
-      ]
-    },
     "lean/NeuraleseVerify/Basic.lean": {
       "overview": "Tệp bổ đề nền của mô hình Lean 4, chỉ import `Std` (không dùng Mathlib) và gói các bất đẳng thức số học hữu tỉ trên `Rat` trong namespace `Neuralese`. Đây là các helper mà `CategoryTopos.lean` dựa vào để mọi phép tính đại số Heyting đều chính xác và kernel kiểm được. Trong tour, tệp thuộc bước 8 (cấu hình & bổ đề Lean), đứng ngay sau phần mô tả Lake và trước các chứng minh topos.",
       "sections": [
