@@ -1,0 +1,599 @@
+{
+  "version": "1.0.0",
+  "analysisPolicy": "raw-bytes-v3",
+  "gitCommitHash": "34b3e3e2d300fb94692ddf9f41797ee3abaac4b5",
+  "generatedAt": "2027-01-01T04:02:42.180Z",
+  "files": {
+    ".github/workflows/ci.yml": {
+      "filePath": ".github/workflows/ci.yml",
+      "contentHash": "6a595ba0955fbe76de1224a7635f85ee5752a02e09f843a16132cdf28091af31",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 77,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/release_matrix_and_pdf.yml": {
+      "filePath": ".github/workflows/release_matrix_and_pdf.yml",
+      "contentHash": "eca533e2b014d6948e40128d58fc43a99d406d7cab50ed70a3230834695f7cc6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 69,
+      "hasStructuralAnalysis": false
+    },
+    ".zenodo.json": {
+      "filePath": ".zenodo.json",
+      "contentHash": "064fe27a71386d8c27480b4fe0563d57045d948f221324babdef190c5a384ee3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": false
+    },
+    "CITATION.cff": {
+      "filePath": "CITATION.cff",
+      "contentHash": "c87874aad456835aebbfb7254d7fb1da11133a2a0193cc9bf13344e21b6a8019",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 14,
+      "hasStructuralAnalysis": false
+    },
+    "Cargo.toml": {
+      "filePath": "Cargo.toml",
+      "contentHash": "0db1904c54d91219ff9888af4ea502ede747cc50a6861902a4115022da4cab14",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 13,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "916fc7d8f7eb2d46fe504e5a4c261e5a267627a32c0ebbd8fa2b8517d61958fb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": false
+    },
+    "artifacts/category_topos_telemetry.json": {
+      "filePath": "artifacts/category_topos_telemetry.json",
+      "contentHash": "9479751fababecb06ef0fbd39dd6755f7e8e11497f4286ed1061e122c9b1f1ff",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": false
+    },
+    "codemeta.json": {
+      "filePath": "codemeta.json",
+      "contentHash": "43ea403b1e66ce8054c64bbb70b5959964629e7a22cd4a0b0ee6a89e4bf0a118",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 18,
+      "hasStructuralAnalysis": false
+    },
+    "crates/topos-cli/Cargo.toml": {
+      "filePath": "crates/topos-cli/Cargo.toml",
+      "contentHash": "4bd14d14aad3ee02017aef5a6977067635617f760ca3526654bf1d24316263cd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": false
+    },
+    "crates/topos-cli/src/main.rs": {
+      "filePath": "crates/topos-cli/src/main.rs",
+      "contentHash": "bc5edb01b733fd32c68f2ee972609aaa5481f77492ff85e3449bd490fa0aa38a",
+      "functions": [
+        {
+          "name": "main",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 54
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "std",
+          "specifiers": [
+            "env"
+          ]
+        },
+        {
+          "source": "std",
+          "specifiers": [
+            "fs"
+          ]
+        },
+        {
+          "source": "std::path",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "std::time",
+          "specifiers": [
+            "Instant"
+          ]
+        },
+        {
+          "source": "topos_core::grothendieck_heyting_topos",
+          "specifiers": [
+            "verify_grothendieck_heyting_topos"
+          ]
+        },
+        {
+          "source": "topos_core::kan_infinity_groupoid",
+          "specifiers": [
+            "verify_kan_groupoid_and_monoidal_adjunction"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 63,
+      "hasStructuralAnalysis": true
+    },
+    "crates/topos-core/Cargo.toml": {
+      "filePath": "crates/topos-core/Cargo.toml",
+      "contentHash": "8d4b34b88e490e523365e6ac36f8cd85fd9a3f2eefb71068be1d4ca5451849e4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": false
+    },
+    "crates/topos-core/src/grothendieck_heyting_topos.rs": {
+      "filePath": "crates/topos-core/src/grothendieck_heyting_topos.rs",
+      "contentHash": "04f1bd5600c32ef511ff833a7ee022dbe6a90c5640e836b0a6ac5fb0556ec7ef",
+      "functions": [
+        {
+          "name": "causal_reachability_matrix",
+          "owner": "",
+          "params": [],
+          "returnType": "[[bool; 5]; 5]",
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "is_upward_closed_sieve",
+          "owner": "",
+          "params": [
+            "mask",
+            "leq"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "enumerate_subobject_classifier_omega",
+          "owner": "",
+          "params": [
+            "leq"
+          ],
+          "returnType": "Vec<u8>",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "heyting_implication",
+          "owner": "",
+          "params": [
+            "a",
+            "b",
+            "leq"
+          ],
+          "returnType": "u8",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "heyting_negation",
+          "owner": "",
+          "params": [
+            "a",
+            "leq"
+          ],
+          "returnType": "u8",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "lawvere_tierney_j",
+          "owner": "",
+          "params": [
+            "a",
+            "leq"
+          ],
+          "returnType": "u8",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "is_subset",
+          "owner": "",
+          "params": [
+            "a",
+            "b"
+          ],
+          "returnType": "bool",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "verify_grothendieck_heyting_topos",
+          "owner": "",
+          "params": [],
+          "returnType": "GrothendieckToposReport",
+          "exported": true,
+          "lineCount": 86
+        },
+        {
+          "name": "test_grothendieck_heyting_and_lawvere_tierney",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 13
+        }
+      ],
+      "classes": [
+        {
+          "name": "GrothendieckToposReport",
+          "methods": [],
+          "properties": [
+            "num_worlds",
+            "num_truth_sieves_omega",
+            "heyting_adjunction_triples_checked",
+            "heyting_adjunction_violations",
+            "boolean_excluded_middle_failures",
+            "glivenko_double_negation_violations",
+            "lawvere_tierney_axiom_violations",
+            "sheafified_boolean_core_size",
+            "sheafified_em_violations"
+          ],
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "imports": [
+        {
+          "source": "",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "GrothendieckToposReport",
+        "causal_reachability_matrix",
+        "is_upward_closed_sieve",
+        "enumerate_subobject_classifier_omega",
+        "heyting_implication",
+        "heyting_negation",
+        "lawvere_tierney_j",
+        "verify_grothendieck_heyting_topos"
+      ],
+      "totalLines": 217,
+      "hasStructuralAnalysis": true
+    },
+    "crates/topos-core/src/kan_infinity_groupoid.rs": {
+      "filePath": "crates/topos-core/src/kan_infinity_groupoid.rs",
+      "contentHash": "23333fee8f92063f5c4855647c32772d4dc6f2556d51938a9d41c4491b83fa16",
+      "functions": [
+        {
+          "name": "matmul_sq",
+          "owner": "",
+          "params": [
+            "a",
+            "b",
+            "d"
+          ],
+          "returnType": "Vec<f64>",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "matvec_sq",
+          "owner": "",
+          "params": [
+            "a",
+            "x",
+            "d"
+          ],
+          "returnType": "Vec<f64>",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "frobenius_diff",
+          "owner": "",
+          "params": [
+            "a",
+            "b"
+          ],
+          "returnType": "f64",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "orthogonal_transport",
+          "owner": "",
+          "params": [
+            "d",
+            "seed_angle"
+          ],
+          "returnType": "Vec<f64>",
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "kronecker",
+          "owner": "",
+          "params": [
+            "a",
+            "r_a",
+            "c_a",
+            "b",
+            "r_b",
+            "c_b"
+          ],
+          "returnType": "Vec<f64>",
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "matmul_rect",
+          "owner": "",
+          "params": [
+            "a",
+            "r_a",
+            "k_a",
+            "b",
+            "c_b"
+          ],
+          "returnType": "Vec<f64>",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "verify_kan_groupoid_and_monoidal_adjunction",
+          "owner": "",
+          "params": [
+            "d"
+          ],
+          "returnType": "KanToposHomotopyReport",
+          "exported": true,
+          "lineCount": 125
+        },
+        {
+          "name": "test_kan_horns_and_monoidal_adjunction",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 13
+        }
+      ],
+      "classes": [
+        {
+          "name": "KanToposHomotopyReport",
+          "methods": [],
+          "properties": [
+            "latent_dim",
+            "horn_2_1_filler_defect",
+            "horn_3_1_tetrahedron_coherence_defect",
+            "rogue_pi2_sphere_obstruction_norm",
+            "post_kan_projection_pi2_defect",
+            "adjunction_triangle_1_max_error",
+            "adjunction_triangle_2_max_error",
+            "monoidal_interchange_max_error"
+          ],
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "imports": [
+        {
+          "source": "",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "KanToposHomotopyReport",
+        "verify_kan_groupoid_and_monoidal_adjunction"
+      ],
+      "totalLines": 255,
+      "hasStructuralAnalysis": true
+    },
+    "crates/topos-core/src/lib.rs": {
+      "filePath": "crates/topos-core/src/lib.rs",
+      "contentHash": "6031ad03b81fd9ccef8b75aa8257afaf41c5d2ba7f09ca47ba994b756ecac01d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    },
+    "docs/explained.html": {
+      "filePath": "docs/explained.html",
+      "contentHash": "2fc4862f07885d0d81799d477eea6d4ecda0a12ac71f447de8356187261ffe6f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 202,
+      "hasStructuralAnalysis": false
+    },
+    "docs/index.html": {
+      "filePath": "docs/index.html",
+      "contentHash": "9f7900a55de6869eb52407c94267161606b3ae98a06580fe4c5c8dc391490c3d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 148,
+      "hasStructuralAnalysis": false
+    },
+    "docs/topos_kernels.wasm": {
+      "filePath": "docs/topos_kernels.wasm",
+      "contentHash": "8263adb6219b72193b1314bf229bc4c79236a5004e1c83aaa2e189089f9a2fa0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 13,
+      "hasStructuralAnalysis": false
+    },
+    "lean/NeuraleseVerify.lean": {
+      "filePath": "lean/NeuraleseVerify.lean",
+      "contentHash": "e22d496cad47dd8943c47cfef5e305cab95d91ba3158c042daaeaf24a57f8070",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "lean/NeuraleseVerify/Basic.lean": {
+      "filePath": "lean/NeuraleseVerify/Basic.lean",
+      "contentHash": "251509456e776a47470590d711d23d80d91ddafc0168cc429d2cb350f278ce41",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 47,
+      "hasStructuralAnalysis": false
+    },
+    "lean/NeuraleseVerify/CategoryTopos.lean": {
+      "filePath": "lean/NeuraleseVerify/CategoryTopos.lean",
+      "contentHash": "dcea051d4e256338581769d00326c536fa717cdc9a1c791af868021e02d15a8d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 116,
+      "hasStructuralAnalysis": false
+    },
+    "lean/README.md": {
+      "filePath": "lean/README.md",
+      "contentHash": "13d828047038a5591d96f377b93bee6b4b7e1d3561f8c2df3db6fda86f6be141",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": false
+    },
+    "lean/lake-manifest.json": {
+      "filePath": "lean/lake-manifest.json",
+      "contentHash": "5b941919109cb32e4eaceb2f69e8dec74d73d3936abf2d44486759fe3eb17610",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "lean/lakefile.toml": {
+      "filePath": "lean/lakefile.toml",
+      "contentHash": "d56ec4f35d255b6f1e2591094563bf516a461c51d5a626a721540c3bb6a2ab4c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "paper/main_category_topos_neuralese.tex": {
+      "filePath": "paper/main_category_topos_neuralese.tex",
+      "contentHash": "258c1b3b40a03a91045185aa760293ed86090ecf3e8bee769fb024e61d402763",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 58,
+      "hasStructuralAnalysis": false
+    },
+    "wasm/topos_kernels.c": {
+      "filePath": "wasm/topos_kernels.c",
+      "contentHash": "4796dea2949110e7fdd67993f63279c01878c7607dd6be8701eae8456d5fbb47",
+      "functions": [
+        {
+          "name": "is_sieve",
+          "owner": "",
+          "params": [
+            "mask",
+            "leq"
+          ],
+          "returnType": "int",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "heyting_imp",
+          "owner": "",
+          "params": [
+            "a",
+            "b",
+            "leq"
+          ],
+          "returnType": "int",
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "heyting_glivenko_check",
+          "owner": "",
+          "params": [],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 33
+        },
+        {
+          "name": "kan_horn_simd128_defect",
+          "owner": "",
+          "params": [
+            "steps"
+          ],
+          "returnType": "float",
+          "exported": true,
+          "lineCount": 19
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "wasm_simd128.h",
+          "specifiers": [
+            "wasm_simd128.h"
+          ]
+        }
+      ],
+      "exports": [
+        "heyting_glivenko_check",
+        "kan_horn_simd128_defect"
+      ],
+      "totalLines": 88,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

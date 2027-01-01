@@ -1,0 +1,1022 @@
+{
+  "version": 1,
+  "generatedAt": "2027-01-01T04:06:26Z",
+  "files": {
+    "README.md": {
+      "overview": "Tệp giới thiệu chính thức của dự án category-topos-neuralese v1.0.0, định vị nó là \"formal-model studio\" kiểm chứng các fixture hữu hạn cho Grothendieck presheaf topos, đại số Heyting nội tại, sheafification Lawvere–Tierney và phức Kan ∞-groupoid. Đây là điểm neo của Bước 1 trong tour: nó nêu phạm vi khẳng định hạn chế (không chứng minh định lý tổng quát hay tính nhóm đồng luân) và chỉ ra hai lệnh kiểm chứng nhanh bằng cargo. Tệp cũng liên kết tới DOI Zenodo, trang giải thích song ngữ, studio wasm và bài báo PDF.",
+      "sections": [
+        {
+          "title": "Định danh dự án và liên kết ngoài",
+          "lineRange": [
+            1,
+            13
+          ],
+          "explanation": "Phần đầu xác lập tên dự án, phiên bản v1.0.0 và vị trí \"Flagship X of the Post-Language AI Decalogy\". Các khối trích dẫn liên kết tới hồ sơ Zenodo, trang giải thích song ngữ EN/VI, claims ledger/REPRO và studio web chạy wasm. Dòng quan trọng về **Evidence status** nhấn mạnh dự án chỉ là formal-model studio trên hệ tổng hợp (external reproductions: 0), đặt ra giới hạn diễn giải cho mọi khẳng định phía sau.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Tuyên bố phạm vi kiểm chứng hữu hạn",
+          "lineRange": [
+            15,
+            17
+          ],
+          "explanation": "Đoạn này giải thích CLI kiểm tra một đại số 9 phần tử trên site 5 thế giới cùng các ví dụ ma trận cố định (gồm transport 32 chiều). Nó cảnh báo rõ trường `all_theorems_certified` chỉ tóm tắt các dung sai đã chọn cho fixture hữu hạn, không chứng nhận định lý tổng quát hay tính toán nhóm đồng luân — đây là \"hợp đồng trung thực\" của toàn bộ kho mã.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Fixture 1–2: topos Heyting và Kan ∞-groupoid",
+          "lineRange": [
+            19,
+            25
+          ],
+          "explanation": "Mục 1 mô tả Grothendieck presheaf topos trên site nhân quả Kripke–Grothendieck 5 thế giới với |Ω| = 9 truth sieve, kiểm chứng vét cạn liên hợp Heyting trên 729/729 bộ ba, tìm 7 phản ví dụ loại trừ trung gian và 4 giá trị cố định của double-negation. Mục 2 tóm tắt các filler đại số cho lấp sừng trong Λ²₁ và Λ³₁ (defect cỡ 1e-16), cùng residual Frobenius khi tiêm twist lạc vào một mặt (5.898098 → 0.0). Các con số này chính là những gì telemetry ở Bước 7 ghi lại.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Fixture 3: liên hợp tensor–Hom và cảnh báo",
+          "lineRange": [
+            26,
+            27
+          ],
+          "explanation": "Mục 3 nêu các ví dụ hữu hạn cho đồng nhất thức tam giác và luật interchange của liên hợp (−⊗A) ⊣ Hom(A,−). Điểm đáng chú ý là README tự thừa nhận ví dụ tam giác thứ hai sao chép trực tiếp các phần tử kỳ vọng nên không phải xác minh độc lập — một chi tiết minh bạch mà người đọc nên đối chiếu khi xem mã nguồn Kan ở Bước 5.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Lệnh kiểm chứng nhanh",
+          "lineRange": [
+            29,
+            34
+          ],
+          "explanation": "Khối lệnh đưa ra hai bước tái lập: `cargo test --release` chạy các unit test trong topos-core, còn `cargo run --release -p topos-cli -- verify-all ./artifacts` sinh telemetry vào thư mục artifacts. Đây là cầu nối trực tiếp tới workspace Cargo (Bước 2) và CLI verify-all (Bước 6).",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "Cargo.toml": {
+      "overview": "Manifest workspace ở gốc kho mã, khai báo hai crate thành viên `crates/topos-core` và `crates/topos-cli` cùng metadata chung (version, edition, license, authors) dùng chung qua `workspace.package`. Đây là neo của Bước 2 trong tour, giải thích cách một nguồn phiên bản duy nhất được các crate con kế thừa. Nhờ thiết lập này, `cargo test --release` chạy được từ gốc cho mọi thành viên.",
+      "sections": [
+        {
+          "title": "Khai báo workspace và members",
+          "lineRange": [
+            1,
+            6
+          ],
+          "explanation": "Khối `[workspace]` liệt kê hai crate thành viên và đặt `resolver = \"2\"` — thuật toán phân giải phụ thuộc của Cargo cho edition 2021. Không có dependency dùng chung ở cấp workspace; manifest này chỉ tổ chức cây build, không biên dịch mã nguồn nào.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Metadata chung của workspace",
+          "lineRange": [
+            8,
+            12
+          ],
+          "explanation": "Khối `[workspace.package]` là nguồn phiên bản duy nhất: version 1.0.0, edition 2021, giấy phép MIT và tác giả. Các crate con không lặp lại giá trị mà dùng cú pháp `workspace = true` để kế thừa, tránh lệch phiên bản giữa các crate.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "crates/topos-core/Cargo.toml": {
+      "overview": "Manifest của crate thư viện `topos-core`, engine lý thuyết chứa hai module topos Grothendieck–Heyting và Kan ∞-groupoid. Nó kế thừa toàn bộ metadata từ workspace và cố tình để trống phần dependencies, hiện thực hóa tuyên bố thiết kế zero-dependency. Đây là một trong ba tệp được Bước 2 của tour gom lại.",
+      "sections": [
+        {
+          "title": "Package kế thừa và zero-dependency",
+          "lineRange": [
+            1,
+            9
+          ],
+          "explanation": "Tên crate là `topos-core`; version, edition, license, authors đều lấy từ workspace (`workspace = true`). Trường `description` tóm tắt phạm vi engine: Grothendieck intuitionistic Heyting topos, sheafification Lawvere–Tierney và simplicial Kan ∞-groupoid. Mục `[dependencies]` để trống — không có crate ngoài nào, nên toàn bộ đại số ma trận và logic được tự cài đặt trong nội bộ.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "crates/topos-cli/Cargo.toml": {
+      "overview": "Manifest của crate nhị phân `topos-cli`, công cụ dòng lệnh gọi các bộ kiểm chứng trong topos-core và xuất telemetry JSON. Cùng với manifest gốc và topos-core, nó nằm trong cụm cấu hình biên dịch được Bước 2 của tour giải thích. Điểm khác biệt so với core là crate này có đúng một phụ thuộc nội bộ.",
+      "sections": [
+        {
+          "title": "Package CLI kế thừa metadata",
+          "lineRange": [
+            1,
+            7
+          ],
+          "explanation": "Crate tên `topos-cli`, kế thừa version/edition/license/authors từ workspace. Mô tả nêu rõ vai trò: CLI cho Category-Topos-Neuralese v1.0.0. Vì không khai báo `[[bin]]` riêng, Cargo tự lấy `src/main.rs` làm entry point mặc định.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Phụ thuộc đường dẫn tới topos-core",
+          "lineRange": [
+            9,
+            10
+          ],
+          "explanation": "Phụ thuộc duy nhất là `topos-core` qua đường dẫn tương đối `../topos-core`, nên CLI luôn biên dịch cùng phiên bản mã nguồn cục bộ thay vì bản phát hành trên registry. Không có thư viện parse JSON hay CLI framework nào: việc đọc tham số và in JSON đều làm thủ công trong `main.rs`.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "crates/topos-core/src/lib.rs": {
+      "overview": "Crate root của `topos-core`, điểm vào Bước 3 trong tour. Tệp chỉ gồm tài liệu cấp crate (`//!`) mô tả mục tiêu verification zero-dependency và hai khai báo `pub mod` ánh xạ tới hai tệp nguồn cùng tên. Đây là toàn bộ bề mặt API công khai của engine lý thuyết.",
+      "sections": [
+        {
+          "title": "Tài liệu crate và khai báo module",
+          "lineRange": [
+            1,
+            7
+          ],
+          "explanation": "Khối `//!` tóm tắt năm chủ đề của crate: Grothendieck presheaf topos, internal Heyting subobject classifier, Lawvere–Tierney double-negation sheafification, simplicial Kan horn-filling và monoidal adjunctions. Hai dòng `pub mod` khai báo `grothendieck_heyting_topos` và `kan_infinity_groupoid`, vừa ánh xạ tới các tệp `.rs` cùng tên vừa mở chúng cho crate khác dùng qua đường dẫn `topos_core::...`. Không có `use` hay mã thực thi nào khác — mọi logic nằm trong hai module con.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "crates/topos-core/src/grothendieck_heyting_topos.rs": {
+      "overview": "Module trái tim lý thuyết của dự án (Bước 4 trong tour): xây dựng Grothendieck presheaf topos Set^{C^op} trên site nhân quả 5 thế giới, sinh bộ phân loại subobject Ω (9 truth sieve), cài đặt đại số Heyting nội tại, và kiểm chứng vét cạn liên hợp lũy thừa Heyting, định lý Glivenko, tiên đề Lawvere–Tierney cùng sheafification j = ¬¬. Kết quả được gom vào `GrothendieckToposReport` (729 bộ ba, 0 vi phạm, 7 phản ví dụ loại trừ trung gian, lõi Boolean 4 phần tử). Toàn bộ dùng số nguyên bitmask `u8` và không phụ thuộc crate ngoài.",
+      "sections": [
+        {
+          "title": "Tài liệu module và struct báo cáo",
+          "lineRange": [
+            1,
+            17
+          ],
+          "explanation": "Khối `//!` định nghĩa phạm vi: topos presheaf Grothendieck trên site quan sát nhân quả đa tác tử bất đồng bộ. `GrothendieckToposReport` là struct dữ liệu thuần (derive Debug, Clone) gồm 9 trường đếm: số thế giới, kích thước Ω, số bộ ba đã kiểm và số vi phạm của liên hợp, phản ví dụ excluded middle, Glivenko, Lawvere–Tierney, kích thước lõi Boolean sau sheafification và số vi phạm EM trên lõi đó. Các trường đều là `usize` vì mọi phép kiểm đều đếm hữu hạn.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Ma trận quan hệ tiếp cận nhân quả",
+          "lineRange": [
+            19,
+            44
+          ],
+          "explanation": "`causal_reachability_matrix` tạo quan hệ thứ tự `C = {0,1,2,3,4}` với các cạnh trực tiếp 0≤1, 0≤2, 1≤3, 2≤3, 2≤4 (hình fork-join có nhánh phân kỳ 2→4). Hàm đặt reflexivity trước, rồi chạy Floyd–Warshall ba vòng lặp để tính bao đóng bắc cầu, trả về `[[bool; 5]; 5]`. Vì kích thước cố định 5, mảng tĩnh tránh cấp phát heap và phản ánh site hữu hạn nhỏ mà toàn bộ module dựa vào.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Truth sieve và bộ phân loại Ω",
+          "lineRange": [
+            46,
+            69
+          ],
+          "explanation": "Một truth sieve được biểu diễn bằng bitmask 5 bit, mỗi bit tương ứng một thế giới. `is_upward_closed_sieve` kiểm tra tính đóng lên trên: nếu u ở trong mask thì mọi v ∈ C với u≤v cũng phải ở trong. `enumerate_subobject_classifier_omega` duyệt toàn bộ 32 mask có thể và giữ lại những mask hợp lệ; trên site này kết quả là 9 sieve — đúng số mà telemetry và Lean ghi nhận.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Đại số Heyting và toán tử j",
+          "lineRange": [
+            71,
+            101
+          ],
+          "explanation": "`heyting_implication(a, b)` cài đặt công thức nội tại (a ⇒ b) = { u | ∀ v ≥ u, v ∈ a → v ∈ b } bằng cách lặp từng thế giới u và kiểm tra mọi v trong `leq[u]`, rồi ghép bit kết quả. `heyting_negation(a)` là trường hợp riêng `a ⇒ ⊥` với ⊥ = 0 (mask rỗng), còn `lawvere_tierney_j(a)` hợp thành hai lần phủ định để được toán tử closure ¬¬. Ba hàm đều nhận `leq` dưới dạng tham chiếu borrowed, không cấp phát hay biến đổi trạng thái — thuận tiện để gọi hàng nghìn lần trong vòng kiểm chứng.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Helper kiểm tra bao hàm",
+          "lineRange": [
+            103,
+            106
+          ],
+          "explanation": "`is_subset(a, b)` dùng thủ thuật bitmask `(a & !b) == 0` để kiểm tra tập biểu diễn bởi a nằm trong tập biểu diễn b chỉ với một phép AND. Hàm được đánh dấu `#[inline]` và để private vì chỉ phục vụ nội bộ quá trình kiểm chứng.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Kiểm chứng liên hợp Heyting vét cạn",
+          "lineRange": [
+            108,
+            132
+          ],
+          "explanation": "`verify_grothendieck_heyting_topos` bắt đầu bằng việc lấy ma trận `leq`, liệt kê `omega` và đặt `top = 0b1_1111` (tập tất cả thế giới). Vòng ba lớp duyệt mọi bộ ba (s1, s2, s3) ∈ Ω³, đối chiếu hai vế của liên hợp lũy thừa Heyting: (s1 ∩ s2 ⊆ s3) ⇔ (s1 ⊆ (s2 ⇒ s3)), đồng thời xác nhận kết quả phép ⇒ vẫn là một sieve hợp lệ. Mỗi bộ ba sai một trong hai điều kiện sẽ tăng `adjunction_violations`; 9³ = 729 bộ ba được đếm trong `triples_checked`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Loại trừ trung gian cổ điển và Glivenko",
+          "lineRange": [
+            134,
+            146
+          ],
+          "explanation": "Với từng sieve s, mã tính `em = s ∪ ¬s` và kiểm hai điều: nếu `em != top` thì ghi nhận một phản ví dụ loại trừ trung gian (trên site này có 7), và dù vậy vẫn yêu cầu `¬¬(s ∪ ¬s) = top` theo định lý Glivenko. Việc tách riêng hai bộ đếm cho thấy logic nội tại không Boolean nhưng vẫn thỏa double-negation translation — đúng điều mà phần tài liệu module hứa minh họa.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Ba tiên đề Lawvere–Tierney",
+          "lineRange": [
+            148,
+            167
+          ],
+          "explanation": "Khối này kiểm tra j là một toán tử modality đúng nghĩa: LT1 `j(⊤) = ⊤`, LT2 tính lũy đẳng `j(j(s)) = j(s)` cho mọi sieve, và LT3 bảo toàn giao `j(s1 ∩ s2) = j(s1) ∩ j(s2)` cho mọi cặp sieve. Lưu ý một bộ đếm duy nhất `lt_violations` cộng dồn cả ba loại vi phạm, nên khi bằng 0 ta biết cả ba tiên đề đều đúng.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Sheafification và khởi tạo báo cáo",
+          "lineRange": [
+            169,
+            196
+          ],
+          "explanation": "Lõi Boolean `omega_j` gồm các sieve bất động với j (`j(s) = s`), tức subtopos sheaf Sh_{¬¬}(C) — ở đây có 4 phần tử. Trên lõi này, join được sheafify thành `s1 ∨_j s2 = j(s1 ∪ s2)`, và vòng lặp xác nhận `j(s ∪ ¬s) = ⊤` cho mọi s trong `omega_j`, khôi phục excluded middle kiểu Boolean (0 vi phạm). Cuối hàm đóng gói các biến đếm cùng hằng số `num_worlds: 5` vào `GrothendieckToposReport`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Unit test của module",
+          "lineRange": [
+            198,
+            216
+          ],
+          "explanation": "Test duy nhất gọi lại toàn bộ `verify_grothendieck_heyting_topos` và đặt các assertion: ít nhất 8 sieve, 0 vi phạm liên hợp/Glivenko/LT, có phản ví dụ EM (kèm thông điệp rằng site quan sát một phần phải chứng kiến trạng thái trực giác), lõi Boolean ít nhất 4 phần tử và 0 vi phạm EM sau sheafification. Đây là những điều kiện mà `cargo test --release` ở Bước 1 xác nhận.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "crates/topos-core/src/kan_infinity_groupoid.rs": {
+      "overview": "Module thứ hai của topos-core (Bước 5 trong tour), kiểm chứng phức Kan mô phỏng (∞-groupoid) qua việc lấp inner horn Λ²₁ → Δ² và Λ³₁ → Δ³, phát hiện vật cản π₂ bằng một twist lạc rồi chiếu về filler Kan, và kiểm tra đồng nhất thức tam giác của liên hợp tensor–Hom cùng luật interchange trong FVect_R. Toàn bộ số học dùng `f64` với các helper ma trận tự viết (nhân ma trận, Kronecker, norm Frobenius, transport trực giao). Kết quả gom trong `KanToposHomotopyReport` với chiều tiềm ẩn `d` do caller chọn.",
+      "sections": [
+        {
+          "title": "Tài liệu module và struct báo cáo",
+          "lineRange": [
+            1,
+            15
+          ],
+          "explanation": "Khối `//!` tóm tắt ba nhóm nội dung: lấp inner horn, phát hiện vật cản π₂ bậc cao và xác minh liên hợp monoidal đối xứng. `KanToposHomotopyReport` lưu `latent_dim` cùng bảy đại lượng kiểu `f64`: defect của filler Λ²₁, defect coherent của tứ diện Λ³₁, norm vật cản π₂ của twist lạc, defect sau khi chiếu Kan, hai sai số tam giác và sai số interchange. Mọi số đo đều là chuẩn sai lệch nên giá trị càng gần 0 càng tốt.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Helper đại số ma trận cơ bản",
+          "lineRange": [
+            17,
+            52
+          ],
+          "explanation": "Ba hàm private nền tảng: `matmul_sq` nhân hai ma trận vuông d×d row-major với thứ tự vòng i–k–j (tái sử dụng `aik` để giảm truy cập), `matvec_sq` nhân ma trận với vector, và `frobenius_diff` tính `||A − B||_F` bằng căn bậc hai tổng bình phương sai khác. Chúng là xương sống cho mọi phép đo defect trong module, không cần thư viện đại số tuyến tính ngoài.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Transport trực giao bằng góc Givens",
+          "lineRange": [
+            54,
+            72
+          ],
+          "explanation": "`orthogonal_transport(d, seed_angle)` dựng một ma trận trực giao trong O(d) bằng cách khởi đầu từ ma trận đơn vị và lần lượt áp các phép quay Givens lên các cặp hàng kề nhau (p, p+1). Góc quay `seed_angle * (p+1) * 0.173` khác nhau theo cặp hàng để ma trận mang tính tổng quát thay vì đối xứng tầm thường; hằng 0.173 chỉ là hệ số trải góc. Kết quả đóng vai trò thành phần tuyến tính của các 1-simplex (morphism affine trực giao).",
+          "tourOrder": 5
+        },
+        {
+          "title": "Kronecker và nhân ma trận chữ nhật",
+          "lineRange": [
+            74,
+            106
+          ],
+          "explanation": "`kronecker` tính tích tensor A ⊗ B của hai ma trận kích thước bất kỳ, ánh xạ phần tử `(ia, ja)` của A và `(ib, jb)` của B tới hàng `ia*r_b+ib`, cột `ja*c_b+jb` — đây là phép `⊗` cần cho luật interchange. `matmul_rect` bổ sung nhân ma trận chữ nhật `(r_a × k_a)·(k_a × c_b)` vì các ánh xạ f: 3→4, g: 2→3 không vuông. Cả hai đều cấp phát `Vec<f64>` kết quả bằng `vec![0.0; ...]`.",
+          "tourOrder": 5
+        },
+        {
+          "title": "1-simplex và lấp inner horn Λ²₁",
+          "lineRange": [
+            108,
+            143
+          ],
+          "explanation": "Hàm `verify_kan_groupoid_and_monoidal_adjunction(d)` bắt đầu bằng ba morphism affine–trực giao (u01, u12, u23) kèm ba vector tịnh tiến tất định (sin/cos theo chỉ số). Filler cho horn Λ²₁ được tổng hợp bằng hợp thành `u02 = u12·u01`, `d02 = u12·d01 + d12`; sau đó một điểm x0 được đẩy đi hai con đường (hợp thành 0→1→2 so với dùng filler 0→2) và defect Frobenius giữa hai kết quả cho thấy 2-simplex lấp đúng ở mức sai số máy. Vector `d23` được tính nhưng gắn tiền tố `_` vì không dùng tới.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Horn Λ³₁, twist lạc và chiếu π₂",
+          "lineRange": [
+            145,
+            161
+          ],
+          "explanation": "Tính kết hợp được kiểm qua việc so `u23·(u12·u01)` với `(u23·u12)·u01` — hai cách hợp thành tam giác đại diện cho các mặt của tứ diện. Để mô phỏng vật cản π₂, mã nhân thêm một phép quay lạc `r_rogue` vào mặt σ013 (`u03_corrupted`), khiến norm Frobenius tăng vọt (5.898098 ở d=32), rồi \"chiếu\" mặt hỏng trở lại bằng cách tính lại tích chuẩn `u23·u12·u01` cho defect về 0. Cần lưu ý đây là residual nhất quán ma trận, không phải tính nhóm đồng luân thực sự — đúng như README cảnh báo.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Đồng nhất thức tam giác 1",
+          "lineRange": [
+            163,
+            190
+          ],
+          "explanation": "Ở chiều cố định X=5, A=3, Y=4, tam giác thứ nhất được kiểm trên từng vector cơ sở của X ⊗ A (15 chiều). Với mỗi chỉ số `idx`, mã tạo `m_mat` biểu diễn η_X(e_ix) (ma trận (dim_x·dim_a)×dim_a với các cột chuẩn) rồi lấy cột `ia` tương ứng với việc áp ε_{X⊗A} lên `m_mat ⊗ e_ia`. Kết quả phải trả lại đúng vector cơ sở ban đầu; `tri1_err` là giá trị lỗi Frobenius lớn nhất qua các cơ sở.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Đồng nhất thức tam giác 2",
+          "lineRange": [
+            192,
+            205
+          ],
+          "explanation": "Với H là ma trận dim_y×dim_a được sinh tất định, đoạn mã dựng `h_recovered` bằng vòng lặp sao chép từng phần tử `h_mat[iy*dim_a + ja]` sang vị trí tương ứng. Vì phép sao chép là bản sắc, `tri2_err` luôn bằng 0 một cách hiển nhiên — chính README thừa nhận ví dụ tam giác thứ hai không phải xác minh độc lập. Đọc mã nguồn xác nhận điều này: nó chỉ minh họa chiều của composition chứ không thực hiện phép tính η rồi ε nào.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Luật interchange monoidal và báo cáo",
+          "lineRange": [
+            207,
+            234
+          ],
+          "explanation": "Bốn ánh xạ tuyến tính tất định f1: 3→4, f2: 4→3, g1: 2→3, g2: 3→2 được dùng để kiểm `(f2 ⊗ g2)·(f1 ⊗ g1) = (f2·f1) ⊗ (g2·g1)`: vế trái nhân hai ma trận Kronecker 6×12 và 12×6, vế phải nhân riêng rồi Kronecker hai ma trận 3×3 và 2×2, sai lệch Frobenius là `monoidal_interchange_max_error`. Cuối hàm đóng gói `latent_dim` và bảy số đo vào `KanToposHomotopyReport`.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Unit test của module",
+          "lineRange": [
+            236,
+            254
+          ],
+          "explanation": "Test gọi hàm kiểm chứng với `d = 16` và khẳng định: hai defect horn dưới 1e-14, norm twist lạc lớn hơn 0.5 (kèm thông điệp rằng twist phải gây vật cản đồng luân bậc cao dương), defect sau chiếu Kan dưới 1e-14, hai sai số tam giác dưới 1e-15 và sai số interchange dưới 1e-14. Lưu ý test dùng d=16 trong khi CLI dùng d=32, nên cùng đoạn mã chạy với hai chiều khác nhau.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "crates/topos-cli/src/main.rs": {
+      "overview": "Điểm vào nhị phân `topos-cli` (Bước 6 trong tour): nhận lệnh `verify-all`, gọi hai bộ kiểm chứng của topos-core (Kan chạy với chiều 32), tính cờ chứng nhận từ các ngưỡng sai số, in telemetry JSON ra stdout và ghi lại vào `<output_dir>/category_topos_telemetry.json`. Nếu không đạt chứng nhận, chương trình thoát với mã 2. Đây là cầu nối giữa thư viện lý thuyết và tệp telemetry đã commit ở Bước 7.",
+      "sections": [
+        {
+          "title": "Import và đường dẫn API",
+          "lineRange": [
+            1,
+            7
+          ],
+          "explanation": "Các import chỉ dùng thư viện chuẩn (`env`, `fs`, `Path`, `Instant`) cộng hai hàm kiểm chứng từ topos-core. Việc import trực tiếp `verify_grothendieck_heyting_topos` và `verify_kan_groupoid_and_monoidal_adjunction` cho thấy CLI không truy cập cấu trúc nội bộ nào khác — toàn bộ tương tác đi qua hai hàm public ở Bước 4 và 5.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Phân tích tham số dòng lệnh",
+          "lineRange": [
+            9,
+            17
+          ],
+          "explanation": "`main` thu tham số bằng `env::args()`; lệnh mặc định nếu không truyền là `verify-all`, mọi lệnh khác in hướng dẫn sử dụng ra stderr và thoát mã 1. Thư mục đầu ra lấy từ tham số thứ hai, mặc định `./artifacts`. `Instant::now()` được ghi lại trước khi chạy để đo `runtime_ms`.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Gọi hai bộ kiểm chứng",
+          "lineRange": [
+            19,
+            21
+          ],
+          "explanation": "CLI gọi bộ kiểm chứng topos (site 5 thế giới cố định) và bộ kiểm chứng Kan–monoidal với chiều tiềm ẩn 32 — khớp với telemetry đã commit. `runtime_ms` là thời gian trôi qua tính bằng mili giây kiểu `f64`; giá trị này phụ thuộc máy nên khác nhau giữa các lần chạy, còn các trường số học khác là xác định.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Đánh giá cờ chứng nhận",
+          "lineRange": [
+            23,
+            30
+          ],
+          "explanation": "`all_certified` là phép AND của các điều kiện: bốn bộ đếm vi phạm phía topos phải bằng 0 (liên hợp, Glivenko, Lawvere–Tierney, EM sau sheafify), và bốn defect phía Kan (horn Λ²₁, associator Λ³₁, sau chiếu π₂, interchange) phải nhỏ hơn 1e-13. Ngưỡng 1e-13 nới hơn một chút so với unit test để tránh khác biệt làm tròn nhỏ giữa các nền tảng; chú ý các sai số tam giác không nằm trong điều kiện này, phản ánh phần tam giác 2 vốn là bản sắc.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Định dạng JSON telemetry",
+          "lineRange": [
+            32,
+            53
+          ],
+          "explanation": "Chuỗi JSON được dựng trực tiếp bằng macro `format!` với các placeholder đặt tên trường, không qua thư viện serialize nào — nhất quán với thiết kế zero-dependency. Khối gốc chứa `flagship`, `runtime_ms` (3 chữ số thập phân), `claim_scope` cố định `finite_five_world_heyting_and_fixed_matrix_fixtures`, `all_theorems_certified`, rồi hai object con ánh xạ từng trường của hai report (một số defect in dạng `{:.3e}`, norm π₂ dạng `{:.6}`). Lưu ý tên trường trong JSON khác đôi chút so với tên trường struct, ví dụ `subobject_classifier_omega_size` và `classical_boolean_em_failure_witnesses`.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Ghi tệp, in stdout và mã thoát",
+          "lineRange": [
+            55,
+            62
+          ],
+          "explanation": "CLI tạo thư mục đầu ra (bỏ qua lỗi bằng `let _ =`), ghi JSON vào `category_topos_telemetry.json` và dùng `expect` để panic nếu ghi thất bại. Sau đó toàn bộ JSON được in ra stdout để pipeline có thể bắt lại, và nếu `all_certified` sai chương trình thoát với mã 2 — cổng chặn giúp CI phát hiện hồi quy khi so sánh với telemetry đã commit.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "artifacts/category_topos_telemetry.json": {
+      "overview": "Bản chụp kết quả `verify-all` đã được ghi nhận trong kho mã (Bước 7 trong tour), phục vụ làm chuẩn so sánh trong CI. Nó chứa các số đo Heyting trên site 5 thế giới (Ω có 9 phần tử, 729 bộ ba, 0 vi phạm, 7 chứng nhân loại trừ trung gian, lõi Boolean 4 phần tử) và các khuyết số học của Kan cùng tensor–Hom ở chiều 32. Tệp là JSON thuần, khớp từng trường với chuỗi định dạng trong main.rs.",
+      "sections": [
+        {
+          "title": "Metadata cấp cao và phạm vi khẳng định",
+          "lineRange": [
+            1,
+            5
+          ],
+          "explanation": "Năm dòng đầu định danh flagship và phiên bản, ghi `runtime_ms` của lần chạy sinh ra tệp (2.593 ms — trường không xác định giữa các lần chạy), và cố định `claim_scope` là fixture Heyting 5 thế giới cộng ma trận hữu hạn. Cờ `all_theorems_certified: true` tổng hợp các điều kiện dung sai như main.rs tính, không phải chứng nhận toán học tổng quát.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Khối Grothendieck–Heyting",
+          "lineRange": [
+            6,
+            16
+          ],
+          "explanation": "Object `grothendieck_heyting_topos` ghi lại kết quả Bước 4: 5 thế giới, `subobject_classifier_omega_size` = 9, `heyting_adjunction_triples_checked` = 729 với 0 vi phạm, 7 phản ví dụ excluded middle cổ điển, 0 vi phạm Glivenko và Lawvere–Tierney, lõi Boolean sau sheafification có 4 phần tử và 0 vi phạm EM. Đây là các con số mà Lean ở Bước 9 và kernel C ở Bước 10 cũng đối chiếu lại.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Khối Kan ∞-groupoid và monoidal",
+          "lineRange": [
+            17,
+            27
+          ],
+          "explanation": "Object `simplicial_kan_groupoid_and_monoidal` ứng với lần chạy `d = 32`: defect lấp horn Λ²₁ là 3.726e-16, associator Λ³₁ là 8.381e-16, norm vật cản rogue π₂ là 5.898098, defect sau chiếu Kan và cả hai sai số tam giác đều 0.000e0, sai số interchange là 2.402e-15. Hai giá trị tam giác bằng 0 tuyệt đối phản ánh việc cài đặt hiện tại mang tính bản sắc/sao chép, đúng như README minh bạch nêu.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "lean/README.md": {
+      "overview": "Tài liệu hướng dẫn cho mô hình xác minh Lean 4 kernel-only của dự án (Bước 8 trong tour). Nó liệt kê hai tệp mô hình (CategoryTopos.lean và Basic.lean), lệnh build `lake build` với toolchain Lean 4.39+, tên các định lý chính cần đối chiếu, và tuyên bố phạm vi hạn chế: đây là mô hình đại số rút gọn, không chứng minh tương đương với toàn bộ hiện thực Rust/WASM. Tệp nêu rõ không có `sorry`, axiom tùy chỉnh hay native evaluation — chỉ các axiom chuẩn của Lean.",
+      "sections": [
+        {
+          "title": "Giới thiệu và danh mục tệp",
+          "lineRange": [
+            1,
+            9
+          ],
+          "explanation": "Phần mở đầu xác định thư mục lean là đóng góp mô hình Lean 4 chỉ dùng kernel cho phần đại số cốt lõi, soi gương bộ audit `neuralese-lean-verify`. Danh mục tệp chỉ đúng hai đường dẫn: `CategoryTopos.lean` là mô hình chính của kho mã và `Basic.lean` cung cấp các helper số học hữu tỉ dùng chung. Lưu ý tệp gốc thư viện `NeuraleseVerify.lean` không có trong danh mục này dù được tour nhắc ở Bước 9.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Cách chạy và bảo đảm kernel",
+          "lineRange": [
+            11,
+            21
+          ],
+          "explanation": "Hướng dẫn yêu cầu toolchain Lean 4.39+ và chạy `lake build` từ trong thư mục lean. Đoạn văn nhấn mạnh các chứng minh dùng `decide +kernel` cho số học hữu tỉ hữu hạn/chính xác, không có `sorry`, không axiom tự định nghĩa, không bật native evaluation; các axiom bắc cầu kỳ vọng chỉ là `propext`, `Classical.choice`, `Quot.sound`. Đây là tiêu chí tin cậy của kernel nhỏ mà Lean mang lại.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Tên định lý chính và phạm vi",
+          "lineRange": [
+            23,
+            29
+          ],
+          "explanation": "Dòng tên định lý liệt kê các mốc đối chiếu với engine Rust: `omega_card`, `sieves_eq`, `heyting_adjunction_729`, `heyting_triples_checked`, `excluded_middle_failures`, `glivenko_double_negation`, `lawvere_tierney_meet`, `lawvere_tierney_axioms` — chính là các phép kiểm ở Bước 4. Mục Scope tuyên bố minh bạch rằng đây chỉ là mô hình đại số rút gọn, không chứng minh tương đương với hiện thực đầy đủ hay các khẳng định benchmark thực nghiệm, và trỏ tới `AUDIT.md` để xem chi tiết từng kho mã.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "lean/lakefile.toml": {
+      "overview": "Manifest Lake dạng TOML cho gói Lean của dự án (Bước 8 trong tour), khai báo tên gói `neuralese-lean-category_topos_neuralese`, phiên bản 1.0.0 và thư viện mặc định `NeuraleseVerify`. Đây là cấu hình build mà lệnh `lake build` trong lean/README.md sử dụng. Tệp chỉ có 5 dòng nên được đọc trọn trong một section.",
+      "sections": [
+        {
+          "title": "Khai báo gói và thư viện Lake",
+          "lineRange": [
+            1,
+            5
+          ],
+          "explanation": "Hai dòng đầu đặt `name` và `version` của gói, `defaultTargets = [\"NeuraleseVerify\"]` chỉ định thư viện được build khi chạy `lake build` không tham số. Khối `[[lean_lib]]` khai báo một thư viện tên `NeuraleseVerify`, tương ứng với tệp gốc `NeuraleseVerify.lean` trong Bước 9. Không có khối `[[require]]` nào — gói không phụ thuộc Mathlib hay thư viện ngoài.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "lean/lake-manifest.json": {
+      "overview": "Tệp manifest do Lake sinh ra (Bước 8 trong tour), khóa phiên bản Lake 1.3.0 và xác nhận danh sách gói phụ thuộc rỗng — bằng chứng máy đọc được cho thiết kế không dùng Mathlib. Tệp chỉ 6 dòng nên được đọc trọn trong một section.",
+      "sections": [
+        {
+          "title": "Phiên bản Lake và danh sách gói rỗng",
+          "lineRange": [
+            1,
+            6
+          ],
+          "explanation": "\"version\": \"1.3.0\" là định dạng manifest của Lake, `packagesDir` và `lakeDir` chỉ đường dẫn thư mục làm việc `.lake/packages` và `.lake`, còn `name` nhắc lại tên gói (dùng dấu ngoặc guillemet do có dấu gạch dưới). `packages: []` khẳng định zero phụ thuộc; `fixedToolchain: false` nghĩa là gói không ghim phiên bản toolchain Lean cụ thể, nên người dùng cần toolchain Lean 4.39+ như lean/README.md yêu cầu.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "lean/NeuraleseVerify/Basic.lean": {
+      "overview": "Tệp bổ đề nền của mô hình Lean 4, chỉ import `Std` (không dùng Mathlib) và gói các bất đẳng thức số học hữu tỉ trên `Rat` trong namespace `Neuralese`. Đây là các helper mà `CategoryTopos.lean` dựa vào để mọi phép tính đại số Heyting đều chính xác và kernel kiểm được. Trong tour, tệp thuộc bước 8 (cấu hình & bổ đề Lean), đứng ngay sau phần mô tả Lake và trước các chứng minh topos.",
+      "sections": [
+        {
+          "title": "Khai báo import và mục đích tệp",
+          "lineRange": [
+            1,
+            9
+          ],
+          "explanation": "Tệp chỉ `import Std` rồi đặt khối doc-comment `/-! ... -/` giải thích lý do tồn tại: mọi repo trong hệ sinh thái đều mang tính số học, nên các khung đại số được hình thức hóa trên `Rat` để tính toán chính xác tuyệt đối và kiểm được bằng kernel mà không cần Mathlib hay số dấu phẩy động. Việc tránh Mathlib giữ thời gian build ngắn và giảm phụ thuộc, đúng tinh thần zero-dependency của dự án.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Namespace và bổ đề hằng số 2",
+          "lineRange": [
+            11,
+            15
+          ],
+          "explanation": "Mở namespace `Neuralese` và chứng minh hai bổ đề cơ bản về hằng số `(2 : Rat)`: `rat_two_pos` dùng chiến lược `decide +kernel` (kiểm tra trực tiếp trong kernel), còn `rat_two_ne_zero` dùng tactic `grind`. Đây là các bước đệm cần cho việc chứng minh mẫu số khác 0 khi chia số hữu tỉ.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Bình phương hữu tỉ không âm",
+          "lineRange": [
+            17,
+            28
+          ],
+          "explanation": "`rat_mul_self_nonneg` chứng minh `0 ≤ x * x` bằng cách tách trường hợp `0 ≤ x` hoặc dùng `-x` và đẳng thức `(-x)*(-x) = x*x`; `rat_sq_nonneg` chuyển lũy thừa bậc hai về phép nhân rồi áp dụng bổ đề trên. Các bổ đề này là chuẩn bị cho những biểu thức bình phương độ lệch/khuyết số học xuất hiện ở các mô-đun khác.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Bổ đề chia, cộng và thứ tự",
+          "lineRange": [
+            30,
+            44
+          ],
+          "explanation": "Nhóm bổ đề còn lại gồm `rat_div_nonneg` và `rat_div_pos` (mở `Rat.div_def` để đưa phép chia về nhân với nghịch đảo), `rat_add_pos`, hai bổ đề chuyển đổi giữa `a ≤ b` và `0 ≤ b - a`, và `rat_nonneg_of_sq_zero` (`x*x = 0 → x = 0`). Phần lớn được giải gọn bằng `grind`, cho thấy cách viết chứng minh ngắn khi đã có sẵn thư viện `Std`. Dòng 46 đóng namespace `Neuralese`.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "lean/NeuraleseVerify.lean": {
+      "overview": "Đây là tệp gốc thư viện mặc định `NeuraleseVerify` của gói Lean, chỉ gồm hai dòng `import` gom `NeuraleseVerify.Basic` và `NeuraleseVerify.CategoryTopos`. Nó đóng vai trò điểm vào để Lake build và kiểm tra toàn bộ chứng minh trong một lần. Tour bước 9 nhắc tệp này như gốc gom mọi định lý topos.",
+      "sections": [
+        {
+          "title": "Import gom toàn bộ chứng minh",
+          "lineRange": [
+            1,
+            2
+          ],
+          "explanation": "Hai dòng import khiến mọi định lý trong `Basic.lean` và `CategoryTopos.lean` được nạp và kiểm bởi kernel khi build thư viện. Vì không có nội dung riêng, bất kỳ lỗi hay định lý nào cần xuất ra ngoài đều phải nằm ở hai mô-đun con này.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "lean/NeuraleseVerify/CategoryTopos.lean": {
+      "overview": "Tệp cơ giới hóa bằng Lean 4 mô hình topos Grothendieck trên site nhân quả 5 thế giới mà engine Rust `grothendieck_heyting_topos.rs` tính toán: 9 sieve đóng lên tạo Ω, liên hợp Heyting 729 bộ ba, 7 chứng nhân loại trừ trung gian thất bại, Glivenko và các tiên đề Lawvere–Tierney, cộng hai định lý tổng quát không phụ thuộc chiều cho preorder bất kỳ. Các kiểm tra hữu hạn dùng `decide +kernel`, còn định lý tổng quát được chứng minh thủ công. Thuộc bước tour 9 (chứng minh Lean cho topos).",
+      "sections": [
+        {
+          "title": "Mô tả đầu tệp và import",
+          "lineRange": [
+            1,
+            13
+          ],
+          "explanation": "Tệp import `NeuraleseVerify.Basic` và mở đầu bằng doc-comment liệt kê chính xác những gì được cơ giới hóa: 9 sieve trên site fork-join 5 thế giới, 729/729 liên hợp Heyting, 7 chứng nhân mất luật loại trừ trung gian, Glivenko `¬¬(S ∪ ¬S) = ⊤` và Lawvere–Tierney, cộng một chứng minh không phụ thuộc chiều. Doc-comment là bản đồ đối chiếu trực tiếp với engine Rust và telemetry.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Quan hệ ≤ và biểu diễn sieve bằng bitmask",
+          "lineRange": [
+            15,
+            29
+          ],
+          "explanation": "Trong namespace `Neuralese.Topos`, `leqB` mã hóa thủ công thứ tự của site: 0 ≤ 1,2,3,4; 1 ≤ 3; 2 ≤ 3,4 (và phản xạ). `bit m u` đọc bit thứ `u` của số `m`, còn `isSieveB` kiểm tra tính đóng lên: nếu `u` thuộc tập và `u ≤ v` thì `v` cũng phải thuộc. `sieves` lọc 32 mặt nạ 5 bit để lấy các sieve hợp lệ — cách mã hóa tập hợp bằng `Nat` để kernel tính toán nhanh bằng `decide`.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Kéo theo Heyting, phủ định, j và top",
+          "lineRange": [
+            31,
+            40
+          ],
+          "explanation": "`impBit a b u` hiện thực ngữ nghĩa Kripke của kéo theo: tại `u`, `a ⇒ b` đúng khi mọi `v ≥ u` có `a` thì cũng có `b`. `imp` lắp ghép các bit đó thành mặt nạ mới; `neg a = imp a 0` (với 0 là ⊥), `j = ¬¬`, `top = 31` (toàn bộ 5 bit), và `subsetB a b` kiểm tra `a ⊆ b` bằng `(a &&& b) == a`. Đây là toàn bộ đại số Heyting trên các tập đóng lên, rất gọn nhờ thao tác bit.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Định lý đếm Ω = 9",
+          "lineRange": [
+            42,
+            45
+          ],
+          "explanation": "`omega_card` chứng minh `sieves.length = 9` và `sieves_eq` liệt kê tường minh 9 giá trị `[0, 8, 10, 16, 24, 26, 28, 30, 31]`, cả hai bằng `decide +kernel`. Việc liệt kê tường minh giúp đối chiếu từng bit với danh sách tập con đóng lên trong tài liệu và telemetry, không chỉ dựa vào con số tổng.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Liên hợp 729 bộ ba và 7 chứng nhân EM",
+          "lineRange": [
+            47,
+            60
+          ],
+          "explanation": "`heyting_adjunction_729` kiểm tra toàn bộ 9³ bộ ba rằng `(a ∩ b ⊆ c) ↔ (a ⊆ (b ⇒ c))`; `heyting_triples_checked` ghi lại `9^3 = 729`; `excluded_middle_failures` đếm đúng 7 sieve có `s ∪ ¬s ≠ ⊤`. Tất cả đều được đóng gói thành phương trình trên `Bool`/`Nat` để `decide +kernel` tự kiểm, tránh phải viết chứng minh từng bộ ba.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Glivenko, Lawvere–Tierney và lõi Boolean",
+          "lineRange": [
+            62,
+            87
+          ],
+          "explanation": "Ba nhóm định lý xác nhận `¬¬(s ∪ ¬s) = ⊤` cho mọi sieve (Glivenko), các tiên đề closure của `j = ¬¬` (bảo toàn top, lũy đẳng, bảo toàn meet, đơn điệu — trong đó `lawvere_tierney_meet` được tách riêng), và `boolean_core_em` cho thấy chỉ đúng 2/9 sieve (⊥ và ⊤) thỏa luật loại trừ trung gian cổ điển. Đây là đối chứng Lean cho các số `7` và `4` (số giá trị bất động của j, suy ra từ 9 − 7 = 2 cực trị cộng hai nguyên tử) trong telemetry Rust.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Định lý tổng quát không phụ thuộc chiều",
+          "lineRange": [
+            89,
+            113
+          ],
+          "explanation": "`heyting_adjunction_general` phát biểu liên hợp cho vị từ đóng lên trên một preorder bất kỳ (chỉ cần tính phản xạ và tính đóng lên của `S1`) và chứng minh bằng hai chiều `constructor` rất ngắn. `glivenko_general` chứng minh phiên bản Sierpiński: phủ định kép của `S ∪ ¬S` luôn đúng tại mọi thế giới, bằng cách suy ra cả `¬S u` lẫn `∀w ≥ u, ¬S w` rồi mâu thuẫn. Lưu ý `_upS` được đánh dấu bỏ qua vì không cần dùng trong chứng minh Glivenko. Dòng 115 đóng namespace `Neuralese.Topos`.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "wasm/topos_kernels.c": {
+      "overview": "Kernel C cho trình duyệt, biên dịch sang WebAssembly với SIMD128 để trang `docs/index.html` chạy kiểm tra phía client. Tệp gồm hai hàm export: `heyting_glivenko_check()` kiểm tra kiệt kê đại số Heyting/Glivenko trên 32 mặt nạ 5 thế giới (trả về 729), và `kan_horn_simd128_defect(steps)` tính khuyết 4 làn f32 cho một chuỗi hợp thành kiểu Kan. Thuộc bước tour 10 (kernel C cho WebAssembly SIMD128).",
+      "sections": [
+        {
+          "title": "Include SIMD và chú thích đầu tệp",
+          "lineRange": [
+            1,
+            7
+          ],
+          "explanation": "Tệp chỉ `#include <wasm_simd128.h>` và có khối chú thích mô tả hai hàm export. Chú thích ghi `heyting_glivenko_check()` trả về \"1728\", nhưng đọc thân hàm cho thấy số bộ ba đếm được là `|Ω|^3 = 9^3 = 729` — một điểm lệch giữa chú thích và mã mà trang `explained.html` cũng đã chỉ ra.",
+          "tourOrder": 10
+        },
+        {
+          "title": "is_sieve và heyting_imp",
+          "lineRange": [
+            9,
+            33
+          ],
+          "explanation": "Hai hàm `static` dùng quan hệ thứ tự `leq[5][5]` truyền vào: `is_sieve` kiểm tra mặt nạ bit có đóng lên không, còn `heyting_imp(a, b)` tính `a ⇒ b` theo ngữ nghĩa Kripke (`u` thuộc kết quả khi mọi `v ≥ u` có bit trong `a` thì cũng có bit trong `b`). Cả hai viết bằng vòng lặp `int` đơn giản, không cần cấp phát động — phù hợp để chạy gọn trong WASM.",
+          "tourOrder": 10
+        },
+        {
+          "title": "heyting_glivenko_check: kiểm tra 729 bộ ba",
+          "lineRange": [
+            35,
+            67
+          ],
+          "explanation": "Hàm được export với tên `heyting_glivenko_check` (không tham số, trả `int`). Nó dựng ma trận `leq` của site 5 thế giới, lọc 32 mặt nạ thành mảng `omega` (9 sieve), rồi với mỗi sieve kiểm Glivenko `¬¬(S ∪ ¬S) = 31` (trả `-1` nếu sai) và kiểm liên hợp Heyting trên mọi cặp `(j, k)` bằng so sánh bit (trả `-2` nếu sai), tăng bộ đếm `verified` mỗi lần đạt. Kết quả trả về là `729`; các mã lỗi âm cho phép trang web phân biệt sai Glivenko với sai liên hợp.",
+          "tourOrder": 10
+        },
+        {
+          "title": "kan_horn_simd128_defect: khuyết 4 làn f32",
+          "lineRange": [
+            69,
+            87
+          ],
+          "explanation": "Hàm export `kan_horn_simd128_defect(int steps)` dùng `v128_t` với các intrinsic `wasm_f32x4_*` để chạy song song 4 làn: mỗi vòng lặp tạo hệ số `s`, tính chuỗi `(x·s + d01) + d12` và cách lấp `x·s + (d01 + d12)`, lấy hiệu rồi cộng bình phương vào `acc_err`. Cuối cùng nó trích 4 làn và cộng lại trả về `float`. Đây thực chất đo tính kết hợp của phép cộng vector float32 (không phải ma trận hay sừng Kan thật), nhưng vẫn minh họa cách dùng SIMD128 và cho khuyết cỡ ~1e-12 với `steps = 4096`.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "docs/topos_kernels.wasm": {
+      "overview": "Binary WebAssembly 2.211 byte được biên dịch từ `wasm/topos_kernels.c` bằng clang 21.1.8 với target features có `simd128`; đây là sản phẩm mà trang `docs/index.html` nạp qua `fetch('./topos_kernels.wasm')`. Kiểm tra nhị phân (import/export section) xác nhận nó export `memory`, `heyting_glivenko_check` (kiểu `() -> i32`) và `kan_horn_simd128_defect` (kiểu `(i32) -> f32`), cùng các ký hiệu nội bộ của toolchain như `__wasm_call_ctors`, `__stack_low`, `__heap_base`. Thuộc bước tour 10; binary không có script build hay job CI đi kèm trong repo.",
+      "sections": [
+        {
+          "title": "Cấu trúc binary và các export",
+          "lineRange": [
+            1,
+            12
+          ],
+          "explanation": "Phần đầu binary là magic `\\0asm` phiên bản 1; section type khai báo bốn chữ ký, trong đó có `() -> i32` cho `heyting_glivenko_check` và `(i32) -> f32` cho `kan_horn_simd128_defect`. Section export liệt kê 15 mục, gồm `memory`, `__wasm_call_ctors`, hai hàm kernel nói trên, bảng function gián tiếp và các global địa chỉ bộ nhớ/stack/heap do linker sinh; section producers ghi `clang 21.1.8` và `target_features` có `simd128` (cùng bulk-memory, multivalue, sign-ext…). Vì là tệp nhị phân (12 dòng theo `wc -l`, không phải văn bản), mọi phân tích phải dựa trên `xxd`/`strings`/`file` — không đọc như mã nguồn.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "docs/index.html": {
+      "overview": "Trang studio tương tác ở phía trình duyệt: hiển thị một tứ diện 3D (chiếu phối cảnh trên canvas) mô phỏng phức Kan Λ³₁, có nút bật/tắt phép chiếu sừng và nút chạy demo. Script nạp `topos_kernels.wasm`, gọi `heyting_glivenko_check()` và `kan_horn_simd128_defect(4096)`, rồi in báo cáo vào ô `<pre>`; nhiều con số khác trong báo cáo là chuỗi đóng cứng. Thuộc bước tour 11 (studio và giải thích).",
+      "sections": [
+        {
+          "title": "Head, meta và CSS giao diện",
+          "lineRange": [
+            1,
+            30
+          ],
+          "explanation": "Phần `<head>` đặt meta Open Graph/Twitter cho trang demo, tiêu đề v1.0.0, và toàn bộ CSS nội tuyến: biến màu tối, layout hai cột `.grid` co về một cột dưới 760px, style cho nút, card, canvas và ô `<pre>` cao 275px. Không dùng thư viện ngoài nào — trang tự chứa hoàn toàn.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Hero, nút điều khiển và bố cục canvas",
+          "lineRange": [
+            31,
+            49
+          ],
+          "explanation": "Khối hero giới thiệu mô hình (729 bộ ba Heyting, sheafification ¬¬, Kan Λ³₁) và đặt ba nút: chạy demo (`runWasmProof()`), bật/tắt `toggleKan()`, và link tải PDF bài báo; thêm link về hub. Bên dưới là grid chứa `<canvas id=\"cv\">` 600×275 và `<pre id=\"out\">` khởi tạo bằng thông báo đang tải kernel.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Trạng thái quay, kéo chuột và toggleKan",
+          "lineRange": [
+            50,
+            64
+          ],
+          "explanation": "Script khai báo biến trạng thái (`kanActive`, góc quay `rotY`/`rotX`, cờ `drag`) và gắn ba sự kiện pointer cho canvas để người dùng kéo xoay mô hình, kẹp `rotX` trong [-1.2, 1.2]. `toggleKan()` đảo cờ, đổi nhãn/nút giữa \"ON ✓\" và \"OFF (π₂ Rogue Hole!) ✕\" rồi gọi lại `runWasmProof()` để cập nhật báo cáo.",
+          "tourOrder": 11
+        },
+        {
+          "title": "initWasm và runWasmProof",
+          "lineRange": [
+            66,
+            95
+          ],
+          "explanation": "`initWasm()` fetch `./topos_kernels.wasm`, gọi `WebAssembly.instantiate` và lưu `instance.exports`; lỗi được nuốt im lặng (`catch (_) {}`) trước khi luôn chạy `runWasmProof()`. Hàm này đo thời gian bằng `performance.now()`, nếu WASM có sẵn thì lấy `triples` từ `heyting_glivenko_check()` và `simdErr` từ `kan_horn_simd128_defect(4096)`, còn không thì dùng giá trị mặc định 729 và 0.0; sau đó in báo cáo gồm cả các con số đóng cứng (7/9, |Ω_j|=4, khuyết sừng, 5.898098, lỗi tam giác) và nhãn `kanActive` — nghĩa là phần lớn nội dung hiển thị không được tính lại từ WASM.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Phép chiếu phối cảnh proj",
+          "lineRange": [
+            97,
+            103
+          ],
+          "explanation": "`proj(x, y, z, w, h)` xoay điểm theo `rotY` rồi `rotX` bằng ma trận quay 2D, sau đó chiếu phối cảnh bằng hệ số `f = 4.5 / (4.5 + z2 * 0.42)` và trả tọa độ màn hình (tâm quanh `h * 0.52`). Đây là toán chiếu tối giản để vẽ tứ diện mà không cần WebGL.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Vòng vẽ tứ diện Kan",
+          "lineRange": [
+            105,
+            147
+          ],
+          "explanation": "`draw()` chạy lặp bằng `requestAnimationFrame`, tự xoay chậm khi không kéo, dựng 4 đỉnh `V` (gắn nhãn W0..W4 — thực tế là W0..W3) và tô 3 mặt tam giác cùng mặt lấp thứ tư (0,1,3) có màu vàng khi `kanActive` hoặc đỏ khi tắt. Cạnh (0,3) được tô đậm/màu khác để nhấn mạnh phép chiếu sừng; cuối tệp gọi `initWasm()` và `draw()` ngay khi script chạy.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "docs/explained.html": {
+      "overview": "Trang giải thích song ngữ Anh/Việt (11 mục) về mô hình topos, ngữ nghĩa Heyting, Glivenko, Lawvere–Tierney, lấp sừng Kan, xoắn π₂, tensor–hom và kiểm chứng lại độc lập phía WASM. Mỗi mục chia hai cột EN/VI với các hộp `plain`, `formula`, bảng số liệu và hộp cảnh báo chỉ ra những chỗ tên gọi vượt quá mã. Tour bước 11 giới thiệu trang này như lớp kể chuyện cho engine đã học ở các bước trước.",
+      "sections": [
+        {
+          "title": "Head, meta và CSS song ngữ",
+          "lineRange": [
+            1,
+            35
+          ],
+          "explanation": "Meta description tóm tắt nội dung trang; CSS định nghĩa bảng màu, layout `.cols` hai cột co còn một cột dưới 820px, style cho `.plain` (xanh), `.warn` (đỏ), `.formula`, bảng và footer. Màu nhãn EN/VI được phân biệt bằng `.vi .lang` màu vàng cam.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Hero, phương pháp đo lại và mục lục",
+          "lineRange": [
+            37,
+            60
+          ],
+          "explanation": "Phần hero đặt câu hỏi trung tâm (logic gì khi nhiều AI chỉ quan sát một phần thế giới) bằng cả EN và VI, kèm link repo, DOI Zenodo, studio và trang chủ. Đoạn Method ghi rõ ngày đọc mã 2026-12-27, việc máy ảo không có `cargo` nên mọi công thức được tái lập bằng Python/NumPy và binary WASM được chạy thật bằng Node, còn thời gian chạy Rust thì chưa đo lại. Mục lục liệt kê 11 mục sẽ theo sau.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Mục 1–2: bài toán và site 5 thế giới",
+          "lineRange": [
+            62,
+            82
+          ],
+          "explanation": "Mục 1 giải thích quan sát một phần phá logic hai giá trị và nêu rõ repo là studio mô hình hình thức trên hệ tổng hợp, không phải bằng chứng neuralese thực nghiệm. Mục 2 định nghĩa thế giới là trạng thái tri thức, mệnh đề là upset (sieve), liệt kê 5 quan hệ ≤, 9 giá trị chân lý và một hộp cảnh báo \"naming correction\": 9 upset là giá trị toàn cục Sub(1), còn vật classifier Ω thật có kích thước từng thành phần 2,3,3,6,4 (tổng 18).",
+          "tourOrder": 11
+        },
+        {
+          "title": "Mục 3–4: kéo theo Heyting, 729 bộ ba và Glivenko",
+          "lineRange": [
+            84,
+            110
+          ],
+          "explanation": "Mục 3 đưa công thức `(A ⇒ B) = {u | ∀v ≥ u, v∈A ⟹ v∈B}` và liên hợp `(S₁ ∩ S₂ ⊆ S₃) ⟺ (S₁ ⊆ (S₂ ⇒ S₃))`, nhấn mạnh 729 bộ ba có 0 vi phạm và kết quả kiểm thêm trên 200 poset ngẫu nhiên, kèm lưu ý chi phí `|Ω|³` và mã cố định 5 thế giới. Mục 4 chỉ ra loại trừ trung gian thất bại ở 7/9 sieve (trừ ∅ và ⊤), bảng phủ định nhiều-về-một, và Glivenko `¬¬(S ∪ ¬S) = ⊤` đúng trên cả 9 sieve.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Mục 5: Lawvere–Tierney và lõi Boolean 4 phần tử",
+          "lineRange": [
+            112,
+            121
+          ],
+          "explanation": "Mục này định nghĩa sheafification như bộ lọc đồng thuận `j(S) = ¬¬S`, cho thấy `Ω_j = {∅, {1,3}, {4}, ⊤}` có đúng 4 phần tử và mọi tiên đề closure đúng 0 vi phạm; các luật Boolean đầy đủ trên lõi cũng được kiểm thêm. Hai nguyên tử {1,3} và {4} rời nhau nhưng hợp thường {1,3,4} chỉ đóng thành ⊤ sau khi áp `j` — minh họa cái giá của đồng thuận: xóa khác biệt giữa 9 và 4 trạng thái.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Mục 6: lấp sừng Kan và số đo lại",
+          "lineRange": [
+            123,
+            150
+          ],
+          "explanation": "Mục 6 trình bày simplex, sừng, phức Kan và công thức hợp thành ánh xạ affine-trực giao `(U_jk U_ij, U_jk δ_ij + δ_jk)`, kèm bảng so sánh telemetry repo với số đo lại (khuyết Λ²₁/Λ³₁ ~1e-16, π₂ 5.898098, triangle 0.0, interchange ~2.4e-15, runtime 0.357ms chưa đo lại). Đoạn cảnh báo chỉ rõ các khuyết chỉ là dư làm tròn của tính kết hợp ma trận, \"sừng\" được tự sinh chứ không kiểm tương thích đầu vào, khuyết Λ²₁ chỉ đo tại một điểm, và `_d23` bị tính rồi bỏ.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Mục 7: xoắn π₂ bất hảo và phép chiếu",
+          "lineRange": [
+            152,
+            159
+          ],
+          "explanation": "Mục 7 giải thích repo tiêm một phép xoay phụ vào một mặt tứ diện rồi \"chiếu\" trở lại. Trang lập luận rằng cản trở đo được đúng bằng `‖U₀₃ − R·U₀₃‖_F = ‖I − R‖_F`, thay đổi liên tục theo hạt giống tiêm vào (0.001 → 0.025 … 0.95 → 5.898), nên đây là núm vặn chứ không phải bất biến tôpô rời rạc; phép chiếu tính lại từ mặt tốt nên khuyết sau chiếu bằng 0 theo cấu trúc — hợp làm bộ phát hiện bất thường, không phải lý thuyết cản trở π₂.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Mục 8: liên hợp tensor–hom và interchange",
+          "lineRange": [
+            161,
+            170
+          ],
+          "explanation": "Mục 8 liên hệ tensor–hom với currying trong lập trình, nêu lỗi interchange Kronecker ~2.453e-15 (và ≤8.5e-14 trên 100 mẫu ngẫu nhiên), nhưng cảnh báo cách kiểm hai triangle của repo: triangle 2 sao chép từng phần tử nên luôn 0.0, còn triangle 1 dựng ánh xạ bằng tay — tác giả trang đã kiểm lại đúng cả hai với 1.000 mẫu ngẫu nhiên. Đoạn cuối liệt kê những gì chưa kiểm (naturality, braiding, pentagon/hexagon) và việc cổng `all_theorems_certified` bỏ sót lỗi triangle, chuẩn rogue và số chứng nhân EM.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Mục 9–10: audit WASM và điểm yếu trung thực",
+          "lineRange": [
+            172,
+            190
+          ],
+          "explanation": "Mục 9 ghi lại việc chạy `topos_kernels.wasm` (2.211 byte) dưới Node: `heyting_glivenko_check()` trả 729 thật, `kan_horn_simd128_defect(4096)` trả 8.868e-12 khớp bản sao float32; nhưng kernel chỉ đo tính kết hợp cộng 4 làn, còn mọi số khác trên studio là chuỗi đóng cứng, fallback vẫn hiển thị cùng số, và chú thích C ghi 1728. Mục 10 tổng kết các điểm yếu: định lý cổ điển chứ không phải toán mới hay bằng chứng AI, nhiều con số là hiển nhiên/núm vặn, nhãn |Ω|=9 lẫn Set^C với Set^{C^op}, bùng nổ tổ hợp và phạm vi cố định 5 thế giới.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Mục 11: phán quyết và footer",
+          "lineRange": [
+            192,
+            201
+          ],
+          "explanation": "Phần phán quyết khẳng định mọi claim tổ hợp tái lập chính xác và mọi claim dấu phẩy động cùng bậc độ lớn, không có số bịa, nhưng tóm lại là \"tên gọi phồng trên một lõi nhỏ đúng\": một đại số Heyting hữu hạn và hợp thành groupoid khoác áo topos Grothendieck/Kan ∞-groupoid. Footer ghi tác giả, ngày đo lại và nguồn công cụ (Python/NumPy + Node, Rust chưa chạy lại).",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "paper/main_category_topos_neuralese.tex": {
+      "overview": "Bài báo LaTeX ngắn (article 11pt) trình bày site nhân quả 5 thế giới, định lý Heyting nội tại Lawvere–Tierney, ví dụ hợp thành ma trận Kan và bảng số liệu fixture. Bài báo tự giới hạn phạm vi trong phần abstract và ghi rõ một trong hai triangle là phép sao chép chứ không phải kiểm tra độc lập. Thuộc bước tour 12 (bài báo & trích dẫn).",
+      "sections": [
+        {
+          "title": "Preamble, tiêu đề và tác giả",
+          "lineRange": [
+            1,
+            15
+          ],
+          "explanation": "Tệp dùng lớp `article` với geometry, amsmath/amssymb/amsthm (khai báo môi trường `theorem` và `proposition`), booktabs và hyperref. Tiêu đề nêu Grothendieck intuitionistic Heyting topos, Lawvere–Tierney sheafification và Kan ∞-groupoid cho suy luận đa tác tử hậu-ngôn-ngữ; tác giả Song Nguyệt, phiên bản 1.0.0 tháng 12/2026. Dòng 15 là `\\maketitle`.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Abstract với phạm vi khẳng định hạn chế",
+          "lineRange": [
+            17,
+            19
+          ],
+          "explanation": "Abstract tóm tắt các fixture hữu hạn: 9 giá trị chân lý, 729 bộ ba liên hợp, 7 thất bại loại trừ trung gian, 4 giá trị bất động của phủ định kép, so sánh hợp thành sừng trên ma trận cố định và độ lệch Frobenius của xoắn tiêm vào. Câu cuối nêu rõ các ví dụ này không tính nhóm đồng luân và không phải chứng nhận định lý tổng quát — giọng điệu trung thực về phạm vi.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Mục 1: topos presheaf và Theorem Heyting",
+          "lineRange": [
+            21,
+            29
+          ],
+          "explanation": "Mục này đặt poset tinh chỉnh `(C, ≤)` và viết công thức kéo theo Heyting cùng `¬A = A ⇒ ⊥`. Theorem phát biểu đồng thời tính đúng Heyting nội tại trên site 5 thế giới, `|Ω|=9`, liên hợp trên mọi bộ ba, 7/9 sieve mất loại trừ trung gian, và `j=¬¬` thỏa các tiên đề Lawvere–Tierney tạo lõi Boolean `Ω_j` 4 phần tử. Lưu ý bài báo ghi topos là `Set^C` trong khi các tài liệu khác ghi `Set^{C^op}` — trang `explained.html` chỉ ra sự thiếu nhất quán ký hiệu này.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Mục 2: hợp thành vận chuyển và Proposition fixture",
+          "lineRange": [
+            31,
+            38
+          ],
+          "explanation": "Mục 2 mô hình hóa chuỗi Neuralese nhiều bước như phức simplicial với 1-simplex `(U_ij, δ_ij)` hợp thành theo công thức affine. Proposition ghi lại ví dụ cố định 32 chiều: hai cách đóng ngoặc khớp trong sai số dấu phẩy động, xoắn tiêm vào gây lệch Frobenius 5.898098 và tính lại hợp thành gốc khôi phục khớp. Câu ngay sau proposition tự thừa nhận ví dụ triangle thứ hai chỉ sao chép phần tử mong đợi nên không phải kiểm tra số độc lập.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Bảng kết quả fixture và kết thúc",
+          "lineRange": [
+            39,
+            57
+          ],
+          "explanation": "Bảng booktabs tóm tắt từng đại lượng đo cùng \"certification\": `|Ω| = 9` / 729 bộ ba 0 vi phạm, 7 chứng nhân EM cùng Glivenko 0 lỗi, `|Ω_j| = 4`, khuyết sừng Kan Λ²₁/Λ³₁ ~1e-16, xoắn 5.898098 → 0.0, triangle tensor–hom 0.0 và interchange 2.40e-15, cùng thời gian chạy native Rust 0.357ms. Caption nêu đây là kết quả cho các fixture hữu hạn do `topos-cli verify-all` chạy.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    ".zenodo.json": {
+      "overview": "Siêu dữ liệu upload cho Zenodo của bản phát hành v1.0.0: loại tài nguyên phần mềm, giấy phép MIT, ngày công bố 2026-12-15, tác giả và bộ từ khóa. Tệp này biến repository thành một bản ghi có thể trích dẫn trên Zenodo (DOI được nhắc trong `CITATION.cff` và `explained.html`). Thuộc bước tour 12.",
+      "sections": [
+        {
+          "title": "Định danh, giấy phép, tác giả và ngày",
+          "lineRange": [
+            1,
+            12
+          ],
+          "explanation": "Khai báo tiêu đề đầy đủ cho v1.0.0, `upload_type: software`, `license: MIT`, `version: 1.0.0`, `publication_date: 2026-12-15` và một creator duy nhất là Song Nguyệt với affiliation Independent Post-Language AI Research. Cấu trúc này khớp với `version` và `date-released` trong `CITATION.cff`.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Từ khóa phân loại",
+          "lineRange": [
+            13,
+            23
+          ],
+          "explanation": "Mảng `keywords` gồm 8 nhãn: category-theory, grothendieck-topos, heyting-algebra, kan-complex, infinity-groupoid, neuralese, post-language-ai, rust-wasm. Chúng phản ánh đúng hai trụ cột lý thuyết và hai ngôn ngữ triển khai (Rust và WASM) của dự án, giúp Zenodo lập chỉ mục tìm kiếm.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "codemeta.json": {
+      "overview": "Mô tả phần mềm theo chuẩn CodeMeta 2.0 (JSON-LD), khai báo tên, phiên bản, mô tả, giấy phép SPDX, repository, ngôn ngữ lập trình và tác giả. Đây là một trong ba tệp siêu dữ liệu xuất bản ở bước tour 12, bổ sung cho `.zenodo.json` và `CITATION.cff` để công cụ nghiên cứu nhận diện phần mềm.",
+      "sections": [
+        {
+          "title": "Context, định danh và giấy phép",
+          "lineRange": [
+            1,
+            9
+          ],
+          "explanation": "Tệp trỏ context `schema/codemeta-2.0` và `@type: SoftwareSourceCode`, tên `category-topos-neuralese`, phiên bản 1.0.0, mô tả ngắn về engine Rust/wasm32 SIMD128 zero-dependency, giấy phép MIT dạng URL SPDX, codeRepository trên GitHub và danh sách ngôn ngữ `[Rust, C, WebAssembly]`. Mô tả này khớp với cấu trúc workspace Rust cùng kernel C và binary WASM trong repo.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Tác giả",
+          "lineRange": [
+            10,
+            17
+          ],
+          "explanation": "Mảng `author` chứa một `Person` với `givenName: Song` và `familyName: Nguyệt`, là cách tách họ/tên theo schema CodeMeta — tương ứng creator \"Song Nguyệt\" trong `.zenodo.json`. Không có trường affiliation hay ORCID ở đây.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "CITATION.cff": {
+      "overview": "Tệp metadata trích dẫn theo chuẩn Citation File Format 1.2.0, cho GitHub và các công cụ trích dẫn hiển thị nút \"Cite this repository\". Nó ghi tiêu đề, tác giả, phiên bản, ngày phát hành, giấy phép, repository, URL trang web và DOI Zenodo. Thuộc bước tour 12.",
+      "sections": [
+        {
+          "title": "Phiên bản CFF, tiêu đề và thông điệp",
+          "lineRange": [
+            1,
+            5
+          ],
+          "explanation": "Khai báo `cff-version: 1.2.0`, tiêu đề đầy đủ của phần mềm/khung lý thuyết, thông điệp mời trích dẫn khi dùng phần mềm, và `type: software`. Tiêu đề ở đây gọn hơn tiêu đề Zenodo (bỏ \"v1.0.0\" và \"Semantics\") nhưng cùng nội dung.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Tác giả, phiên bản, giấy phép và DOI",
+          "lineRange": [
+            6,
+            13
+          ],
+          "explanation": "Ghi tác giả Song Nguyệt kèm website, phiên bản 1.0.0, `date-released: 2026-12-15`, giấy phép MIT, URL repository và trang demo, cùng DOI `10.5281/zenodo.25467711` trùng với liên kết trong `docs/explained.html`. Ba tệp metadata (`.zenodo.json`, `codemeta.json`, `CITATION.cff`) nhất quán về tác giả, phiên bản, ngày và giấy phép.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    ".github/workflows/ci.yml": {
+      "overview": "Workflow GitHub Actions chạy khi push lên `main` hoặc mở pull request: cài Rust stable, chạy `cargo test --release`, chạy `topos-cli verify-all ./artifacts`, rồi dùng một script Python nhúng để so sánh telemetry hiện tại với bản đã commit ở HEAD và fail nếu có sai lệch ngoài các trường thời gian và dung sai số thực. Đây là cổng chặn hồi quy cho kết quả xác chứng ở bước tour 7 và thuộc bước tour 13 (CI/CD và phát hành).",
+      "sections": [
+        {
+          "title": "Tên workflow và trigger",
+          "lineRange": [
+            1,
+            7
+          ],
+          "explanation": "Workflow tên \"Category-Topos-Neuralese CI\", kích hoạt trên `push` vào nhánh `main` và mọi `pull_request`. Không có lịch cron hay trigger thủ công, cũng không khai báo quyền hay biến môi trường nào ở cấp workflow.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Job verify-rust-core: test và sinh telemetry",
+          "lineRange": [
+            8,
+            17
+          ],
+          "explanation": "Job duy nhất chạy trên `ubuntu-latest`: checkout (action ghim theo SHA commit), cài toolchain Rust stable cũng ghim SHA, chạy `cargo test --release` cho toàn bộ unit test, rồi chạy `cargo run --release -p topos-cli -- verify-all ./artifacts` để tái sinh telemetry. Việc ghim action theo digest là thực hành supply-chain an toàn; lưu ý workflow không build hay kiểm tra phía Lean, C hay WASM.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Script drift gate: chuẩn hóa và hàm diffs",
+          "lineRange": [
+            18,
+            57
+          ],
+          "explanation": "Bước \"Enforce committed telemetry drift gate\" nhúng Python đọc JSON. `VOLATILE` liệt kê các khóa thời gian bị loại khi so sánh, `REL_TOL = 1e-4` và `ABS_TOL = 1e-6` là dung sai cho số thực; `clean` đệ quy xóa khóa volatile, còn `diffs` so sánh hai cấu trúc JSON và trả danh sách đường dẫn sai khác. Hàm `diffs` xử lý riêng `bool` (vì trong Python `bool` là lớp con của `int`) và dùng `math.isclose` cho số, đồng thời phát hiện khác tập khóa, khác độ dài mảng và giá trị không khớp.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Vòng so sánh với HEAD và fail workflow",
+          "lineRange": [
+            58,
+            76
+          ],
+          "explanation": "Vòng lặp duyệt mọi `artifacts/**/*.json`, lấy bản đã commit bằng `git show HEAD:<path>` (nếu chưa track thì chỉ in cảnh báo và bỏ qua), rồi so với bản vừa sinh bằng `diffs(clean(...), clean(...))`. Nếu có bất kỳ sai khác nào, script in tối đa 20 khác biệt mỗi tệp và gọi `sys.exit(1)` để fail CI; ngược lại in thông báo khớp kèm dung sai. Nhờ vậy telemetry deterministic trở thành hợp đồng kiểm tra được giữa mã nguồn và kết quả đã công bố.",
+          "tourOrder": 13
+        }
+      ]
+    },
+    ".github/workflows/release_matrix_and_pdf.yml": {
+      "overview": "Workflow GitHub Actions chịu trách nhiệm phát hành dự án: build binary CLI `topos-cli` trên ba hệ điều hành theo chiến lược matrix, đồng thời biên dịch bài báo LaTeX `paper/main_category_topos_neuralese.tex` thành PDF bằng Tectonic. Workflow được kích hoạt khi push lên nhánh `main` hoặc khi một GitHub Release được publish. Khi chạy trên sự kiện release, nó đính kèm trực tiếp các binary, PDF và `docs/topos_kernels.wasm` vào release đó bằng `gh release upload`. Đây là mảnh ghép cuối của tour (bước 13), nơi các thành phần lý thuyết, CLI, bài báo và WASM đã học được đóng gói thành sản phẩm phát hành.",
+      "sections": [
+        {
+          "title": "Trigger và quyền hạn workflow",
+          "lineRange": [
+            1,
+            10
+          ],
+          "explanation": "Workflow có tên `Release Multi-OS Binaries & Tectonic PDF` và chạy khi push vào nhánh `main` hoặc khi có sự kiện `release` kiểu `published`. Khối `permissions` cấp `contents: write` cho `GITHUB_TOKEN`, đây là điều kiện bắt buộc để các bước sau có thể gọi `gh release upload` ghi tệp vào GitHub Release. Việc chạy cả trên push thường giúp phát hiện sớm lỗi build đa nền tảng trước khi có release thật.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Ma trận build binary CLI",
+          "lineRange": [
+            11,
+            28
+          ],
+          "explanation": "Job `build-cli` dùng `strategy.matrix.include` liệt kê ba tổ hợp: Ubuntu với đích `x86_64-unknown-linux-gnu`, macOS với `aarch64-apple-darwin` và Windows với `x86_64-pc-windows-msvc`. Mỗi tổ hợp khai báo đúng tên binary (`topos-cli` hoặc `topos-cli.exe`) và tên asset phát hành kèm hậu tố nền tảng. Cách đặt `include` tường minh này cho phép mỗi hàng mang nhiều trường metadata liên quan, tránh phải suy diễn tên binary trong các bước sau.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Checkout, cài Rust và build release",
+          "lineRange": [
+            29,
+            36
+          ],
+          "explanation": "Mỗi ma trận chạy trên `${{ matrix.os }}`, checkout mã nguồn (ghim theo SHA commit kèm chú thích phiên bản) và cài Rust toolchain với target cross-compile tương ứng. Lệnh `cargo build --release --target ${{ matrix.target }} -p topos-cli` chỉ build riêng crate CLI trong release mode, thay vì toàn workspace. Việc ghim action theo SHA là thực hành bảo mật supply-chain phổ biến cho workflow phát hành.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Upload binary lên GitHub Release",
+          "lineRange": [
+            37,
+            46
+          ],
+          "explanation": "Bước này chỉ chạy khi sự kiện là `release` (`if: github.event_name == 'release'`), nên push thường chỉ kiểm tra khả năng build. Binary được sao chép ra thư mục gốc với tên asset chuẩn, sau đó giá trị `RELEASE_TAG` được kiểm tra bằng tham số mở rộng `:?` để dừng sớm nếu thiếu tag. Cuối cùng `gh release upload ... --clobber` đẩy asset lên release, ghi đè nếu đã tồn tại; `shell: bash` đảm bảo script chạy được thống nhất kể cả trên runner Windows.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Biên dịch bài báo bằng Tectonic",
+          "lineRange": [
+            48,
+            60
+          ],
+          "explanation": "Job `compile-paper-pdf` chạy trên `ubuntu-latest`, checkout mã nguồn rồi cài Tectonic thông qua action `wtfjoke/setup-tectonic`. Bước compile chạy `tectonic` trên tệp `paper/main_category_topos_neuralese.tex` rồi đổi tên PDF thành `Category_Topos_Neuralese_Paper_v1.0.pdf` với phiên bản cố định. Mọi lần chạy (kể cả push) đều đăng PDF làm artifact qua `actions/upload-artifact`, giúp tải về kiểm tra kể cả khi chưa phát hành. Tectonic tự tải gói LaTeX cần thiết nên không phải cài TeX Live đầy đủ.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Đính kèm PDF và WASM vào release",
+          "lineRange": [
+            61,
+            68
+          ],
+          "explanation": "Bước cuối chỉ thực thi trên sự kiện release, dùng cùng mẫu kiểm tra `RELEASE_TAG` như job CLI để tránh upload với tag rỗng. Lệnh `gh release upload` đính kèm đồng thời PDF vừa biên dịch và `docs/topos_kernels.wasm` đã được commit sẵn trong kho, đảm bảo bản phát hành có đầy đủ bài báo và kernel WebAssembly dùng cho bản demo web. Cờ `--clobber` cho phép chạy lại workflow để cập nhật asset mà không bị lỗi trùng tên.",
+          "tourOrder": 13
+        }
+      ]
+    }
+  }
+}
